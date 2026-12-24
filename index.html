@@ -3,707 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sina Tavakkoli — Data Engineer</title>
-<meta name="description" content="Sina (Alireza) Tavakkoli — data engineer building reliable pipelines, catalogs and ML-assisted data systems. MSc CS, Western University.">
-<meta property="og:title" content="Sina Tavakkoli — Data Engineer">
-<meta property="og:description" content="I turn messy, many-source data into pipelines people trust.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sinatav.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><circle cx='9' cy='10' r='3' fill='%235eead4'/><circle cx='9' cy='22' r='3' fill='%235eead4'/><circle cx='23' cy='16' r='4' fill='%23fbbf24'/><path d='M11.5 11l8 4M11.5 21l8-4' stroke='%235eead4' stroke-width='1.6'/></svg>">
+<title>Sina Tavakkoli</title>
+<meta name="description" content="Sina (Alireza) Tavakkoli, data engineer at Hifyre in Toronto. I build the data systems a retail business runs its purchasing on.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232f6f6a'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle'>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0f14; --bg2:#0f151c; --panel:#121a23; --line:#1f2a36; --line2:#2a3846;
-  --text:#e6edf3; --muted:#8b9bab; --dim:#5d6c7b;
-  --teal:#5eead4; --teal2:#2dd4bf; --amber:#fbbf24; --rose:#fb7185; --violet:#a78bfa;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  --r:14px;
+  --bg:#fbfaf7; --ink:#1d1d1b; --soft:#5f5d58; --faint:#8a877f; --rule:#e4e1da; --accent:#2f6f6a;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--teal);color:#04120f}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono)}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#161615; --ink:#e8e6e1; --soft:#a9a6a0; --faint:#7c7a75; --rule:#2c2b29; --accent:#7fbdb6; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif;font-optical-sizing:auto}
+main{max-width:680px;margin:0 auto;padding:72px 24px 96px}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+.byline{color:var(--soft);margin:0 0 32px}
+h2{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:64px 0 20px;padding-top:20px;border-top:1px solid var(--rule)}
+p{margin:0 0 16px}
+.links{color:var(--soft)}
 
-/* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,15,20,.72);border-bottom:1px solid transparent;transition:border-color .3s}
-nav.scrolled{border-bottom-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:var(--mono);font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
-.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
-.navlinks{display:flex;gap:28px;font-size:14px;color:var(--muted)}
-.navlinks a{transition:color .2s}
-.navlinks a:hover{color:var(--text)}
-.navlinks a span{font-family:var(--mono);color:var(--teal);font-size:12px;margin-right:4px}
-@media(max-width:760px){.navlinks{display:none}}
+.entry{display:grid;grid-template-columns:112px 1fr;gap:20px;margin:0 0 28px}
+.entry .d{color:var(--faint);font-size:15px;padding-top:2px;font-variant-numeric:tabular-nums}
+.entry h3{font-size:18px;font-weight:600;margin:0}
+.entry .where{color:var(--soft);margin:0 0 6px}
+.entry h4{font-size:16px;font-weight:600;margin:16px 0 0;color:var(--soft)}
+.entry ul{margin:6px 0 0;padding-left:18px}
+.entry li{margin:4px 0}
+.entry li::marker{color:var(--faint)}
 
-/* hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
-#dag{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-@media(max-width:900px){#dag{opacity:.35}}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(11,15,20,.92) 0%,rgba(11,15,20,.55) 45%,rgba(11,15,20,.1) 75%),linear-gradient(to bottom,transparent 70%,var(--bg));pointer-events:none}
-.hero .wrap{position:relative;z-index:2;width:100%}
-.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line2);background:rgba(18,26,35,.7);padding:7px 14px;border-radius:999px;margin-bottom:28px}
-.status i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-h1{font-size:clamp(42px,7vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
-h1 .grad{background:linear-gradient(90deg,var(--teal) 0%,#7dd3fc 50%,var(--amber) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(18px,2.1vw,22px);color:var(--muted);max-width:640px;margin:26px 0 0}
-.lede b{color:var(--text);font-weight:600}
-.term{margin-top:34px;font-family:var(--mono);font-size:14px;color:var(--muted);background:rgba(15,21,28,.85);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:560px;min-height:76px}
-.term .p{color:var(--teal)}
-.term .ok{color:#34d399}
-.cursor{display:inline-block;width:8px;height:16px;background:var(--teal);vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,border-color .2s}
-.btn.primary{background:var(--teal);color:#04120f}
-.btn.primary:hover{background:#99f6e4;transform:translateY(-2px)}
-.btn.ghost{border:1px solid var(--line2);color:var(--text)}
-.btn.ghost:hover{border-color:var(--teal);transform:translateY(-2px)}
-.btn svg{width:18px;height:18px}
+.pub{margin:0 0 22px}
+.pub .t{font-weight:600}
+.pub .m{color:var(--soft);font-size:16px}
 
-/* sections */
-section{padding:110px 0;position:relative}
-.eyebrow{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.04em;margin-bottom:14px}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;line-height:1.1;font-weight:800;margin-bottom:18px}
-.sub{color:var(--muted);max-width:640px;font-size:17px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
+.proj{margin:0 0 14px}
+.proj a{font-weight:600}
+.proj span{color:var(--soft)}
 
-/* metrics */
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:-40px;position:relative;z-index:3}
-.metric{background:var(--bg2);padding:28px 24px}
-.metric .v{font-size:40px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.metric .v small{font-size:22px;color:var(--teal);font-weight:700}
-.metric .l{color:var(--muted);font-size:14px;margin-top:4px}
-@media(max-width:860px){.metrics{grid-template-columns:repeat(2,1fr)}}
+footer{margin-top:72px;color:var(--faint);font-size:15px}
 
-/* stack lanes */
-.lanes{margin-top:50px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
-.lane{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;transition:border-color .3s,transform .3s}
-.lane:hover{border-color:var(--line2);transform:translateY(-4px)}
-.lane .k{font-family:var(--mono);font-size:12px;color:var(--dim)}
-.lane h3{font-size:18px;margin:6px 0 10px}
-.lane p{color:var(--muted);font-size:14.5px}
-.lane .chips{margin-top:14px}
-.lane:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:10px;height:2px;background:var(--line2)}
-.lane .bar{position:absolute;top:0;left:22px;right:22px;height:2px;border-radius:2px}
-@media(max-width:960px){.lanes{grid-template-columns:1fr 1fr}.lane::after{display:none}}
-@media(max-width:560px){.lanes{grid-template-columns:1fr}}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-family:var(--mono);font-size:12px;color:#b6c4d2;background:rgba(94,234,212,.06);border:1px solid var(--line2);padding:3px 9px;border-radius:6px}
-
-/* experience — run log */
-.runs{margin-top:46px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
-.runs-head{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--dim)}
-.runs-head .dots{display:flex;gap:7px}
-.runs-head .dots i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
-.run{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:28px 22px;border-bottom:1px solid var(--line);position:relative;cursor:pointer;transition:background .25s}
-.run:last-child{border-bottom:0}
-.run:hover{background:rgba(94,234,212,.025)}
-.run .when{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.run .when .state{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;padding:2px 8px;border-radius:5px;border:1px solid var(--line2)}
-.state.live{color:#34d399;border-color:rgba(52,211,153,.35)!important}
-.state.done{color:var(--dim)}
-.run h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-.run .org{color:var(--teal);font-size:14.5px;margin-top:2px}
-.run .sum{color:var(--muted);margin-top:10px;font-size:15px}
-.run ul{list-style:none;margin-top:4px;max-height:0;overflow:hidden;transition:max-height .5s ease,margin .4s}
-.run.open ul{max-height:900px;margin-top:14px}
-.run li{position:relative;padding-left:22px;color:#c4d0dc;font-size:15px;margin:7px 0}
-.run li::before{content:"▸";position:absolute;left:2px;color:var(--teal);font-size:12px;top:3px}
-.run li b{color:var(--amber);font-weight:600}
-.run .chips{margin-top:14px}
-.run .toggle{position:absolute;right:22px;top:28px;font-family:var(--mono);font-size:12px;color:var(--dim);transition:transform .3s}
-.run.open .toggle{transform:rotate(90deg);color:var(--teal)}
-@media(max-width:700px){.run{grid-template-columns:1fr;gap:10px}}
-
-/* projects */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
-.filters button{font-family:var(--mono);font-size:13px;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:7px 14px;border-radius:8px;cursor:pointer;transition:all .2s}
-.filters button:hover{color:var(--text)}
-.filters button.on{background:var(--teal);color:#04120f;border-color:var(--teal)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
-@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,opacity .3s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(94,234,212,.08),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{transform:translateY(-5px);border-color:var(--line2)}
-.card:hover::before{opacity:1}
-.card.hide{display:none}
-.card.feature{grid-column:span 2}
-.card.wide{grid-column:1/-1}
-@media(max-width:620px){.card.feature{grid-column:span 1}}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:rgba(94,234,212,.08);border:1px solid var(--line2);font-size:20px}
-.card .gh{color:var(--dim);transition:color .2s}
-.card .gh:hover{color:var(--teal)}
-.card .gh svg{width:20px;height:20px}
-.card h3{font-size:18.5px;margin:18px 0 8px;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:14.5px;flex:1}
-.card .chips{margin-top:18px}
-.card .kpi{font-family:var(--mono);font-size:12.5px;color:var(--amber);margin-top:14px}
-.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 4px;font-family:var(--mono);font-size:12px}
-.flow span{padding:5px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--line2);color:#c4d0dc}
-.flow em{color:var(--teal);font-style:normal}
-
-/* research */
-.research{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:46px}
-@media(max-width:820px){.research{grid-template-columns:1fr}}
-.paper{display:block;transition:border-color .3s,transform .3s;border:1px solid var(--line);border-radius:var(--r);padding:26px;background:linear-gradient(160deg,var(--panel),var(--bg2))}
-a.paper:hover{border-color:var(--violet);transform:translateY(-4px)}
-.paper .tag{font-family:var(--mono);font-size:12px;color:var(--violet)}
-.paper h3{font-size:19px;margin:10px 0}
-.paper p{color:var(--muted);font-size:15px}
-.paper .big{font-size:34px;font-weight:800;color:var(--text);letter-spacing:-.02em;margin-top:16px}
-.paper .big span{font-size:14px;color:var(--muted);font-weight:500;margin-left:8px;letter-spacing:0}
-
-/* edu */
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
-@media(max-width:820px){.edu{grid-template-columns:1fr}}
-.edu > div{border:1px dashed var(--line2);border-radius:var(--r);padding:22px}
-.edu .y{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
-.edu h4{font-size:17px;margin:6px 0 2px}
-.edu p{color:var(--muted);font-size:14.5px}
-
-/* toolbox */
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
-@media(max-width:860px){.tools{grid-template-columns:1fr}}
-.tool{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--bg2)}
-.tool h4{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:500;margin-bottom:16px}
-.skill{margin:12px 0}
-.skill .n{display:flex;justify-content:space-between;font-size:14px;color:#c4d0dc}
-.skill .n span{font-family:var(--mono);font-size:12px;color:var(--dim)}
-.skill .t{height:4px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
-.skill .t i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--teal2),var(--teal));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-
-/* human */
-.human{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-@media(max-width:860px){.human{grid-template-columns:1fr}}
-.hobbies{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.hobby{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel);display:flex;gap:12px;align-items:center;font-size:14.5px;color:#c4d0dc;transition:border-color .25s,transform .25s}
-.hobby:hover{border-color:var(--amber);transform:rotate(-1deg) scale(1.02)}
-.hobby b{font-size:22px}
-.quote{font-size:clamp(22px,2.6vw,30px);line-height:1.35;letter-spacing:-.015em;font-weight:600}
-.quote em{font-style:normal;color:var(--amber)}
-
-/* contact */
-.contact{text-align:center;padding:130px 0 90px}
-.contact h2{font-size:clamp(36px,6vw,64px)}
-.contact .sub{margin:0 auto}
-.contact .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:13px;font-family:var(--mono)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:560px){
+  body{font-size:17px}
+  main{padding-top:48px}
+  .entry{grid-template-columns:1fr;gap:2px}
+}
 </style>
 </head>
 <body>
+<main>
 
-<nav id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo"><span class="dot"></span>sinatav</a>
-    <div class="navlinks">
-      <a href="#build"><span>01</span>Build</a>
-      <a href="#experience"><span>02</span>Experience</a>
-      <a href="#projects"><span>03</span>Projects</a>
-      <a href="#research"><span>04</span>Research</a>
-      <a href="#contact"><span>05</span>Contact</a>
-    </div>
-  </div>
-</nav>
+<h1>Sina Tavakkoli</h1>
+<p class="byline">Data engineer at Hifyre, Toronto</p>
 
-<header class="hero" id="top">
-  <canvas id="dag" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="status"><i></i>Data Engineer @ Hifyre · Ontario, Canada</div>
-    <h1>Hi, I'm Sina.<br><span class="grad">I make data trustworthy.</span></h1>
-    <p class="lede">I turn <b>messy, many-source data</b> into pipelines, catalogs and models that people actually rely on — from 2M+ historical ship records to production ETL with LLMs in the loop.</p>
-    <div class="term" id="term" aria-label="terminal"></div>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See my work
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn ghost" href="https://github.com/sinatav" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
-      <a class="btn ghost" href="#contact">Contact</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/sinatav/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
-    </div>
-  </div>
-</header>
+<p>I build the data systems a retail business runs on. At Hifyre I've written a large part of the platform our purchasing team uses to order for every store. It works out what each store needs, flags what a buyer should look at before approving, checks prices against cost and margin targets, and moves stock between stores. Everything it decides flows back into the warehouse.</p>
 
-<div class="wrap">
-  <div class="metrics reveal">
-    <div class="metric"><div class="v"><span data-count="7">0</span><small>+ yrs</small></div><div class="l">building data &amp; ML systems</div></div>
-    <div class="metric"><div class="v"><span data-count="2">0</span><small>M+</small></div><div class="l">historical ship records structured</div></div>
-    <div class="metric"><div class="v"><span data-count="22">0</span><small>× faster</small></div><div class="l">catalog merge step: 22 min → under 1</div></div>
-    <div class="metric"><div class="v"><span data-count="89">0</span><small>%</small></div><div class="l">precision, medical anomaly detection</div></div>
+<p>Underneath that sit the pipelines I own: a master product catalog that reconciles every supplier and distributor feed, a nightly crawl of competitor menus, and the Airflow jobs that load it all into Redshift. This year that came to about 2,000 commits across Python, SQL and TypeScript.</p>
+
+<p>Before Hifyre I did an MSc at Western University on predicting bug-inducing commits, which became an IEEE paper.</p>
+
+<p class="links"><a href="mailto:stavakkoli1999@gmail.com">stavakkoli1999@gmail.com</a> · <a href="https://www.linkedin.com/in/sinatav/">LinkedIn</a> · <a href="https://github.com/sinatav">GitHub</a></p>
+
+<h2>Work</h2>
+
+<div class="entry">
+  <div class="d">Since 2026</div>
+  <div>
+    <h3>Data Engineer</h3>
+    <p class="where">Hifyre, Toronto</p>
+
+    <h4>Purchasing platform</h4>
+    <ul>
+      <li>Order generation across stores in several provinces, with a review layer of warnings, must-buys and spend controls so buyers approve batches with the full picture.</li>
+      <li>Store requests: stores ask for products, the system triages them into limited slots, trials them, and learns which requests are worth repeating. Status goes back to the stores' own app.</li>
+      <li>Transfers between stores, with outcomes tracked for four weeks after each one lands.</li>
+      <li>A daily retail price feed with change-only history, and price checks that catch products priced below cost or off margin.</li>
+      <li>Partner billing, catalog coverage and UPC management, and rules that age out slow inventory automatically.</li>
+    </ul>
+
+    <h4>Catalog and pipelines</h4>
+    <ul>
+      <li>Built the master product catalog. It merges many sources by priority, classifies products with rules first and an LLM as fallback, and sends uncertain cases to human review. New classifiers run in shadow before they're promoted. I took the slowest step from 22 minutes to under one.</li>
+      <li>Moved legacy batch jobs onto Airflow, and moved core inventory reporting from Looker derived tables to a dbt mart.</li>
+      <li>Two-way syncs between the operational apps and Redshift, plus a Prophet pipeline that turns budgets into daily targets.</li>
+    </ul>
+
+    <h4>Market data</h4>
+    <ul>
+      <li>Own the nightly crawl of competitor menus (Scrapy and Playwright). When sites started blocking it, I moved them to their JSON APIs, added job specs and a run lock, and built an ops console that shows cost, null rates and failures per source.</li>
+    </ul>
+
+    <p style="margin-top:14px">I also wrote the team's handbook on how these systems fit together.</p>
   </div>
 </div>
 
-<section id="build">
-  <div class="wrap">
-    <div class="eyebrow reveal">// 01 — what I build</div>
-    <h2 class="reveal">End to end, source to decision.</h2>
-    <p class="sub reveal">Most of my work lives in the unglamorous middle: getting data in reliably, making it consistent, proving it's correct, and handing it to people and models in a shape they can use.</p>
-    <div class="lanes">
-      <div class="lane reveal"><div class="bar" style="background:var(--violet)"></div><div class="k">extract</div><h3>Ingestion &amp; crawling</h3><p>Resilient crawlers and API extractors, PDF-to-table parsing, retry logic that only retries what actually failed.</p><div class="chips"><span class="chip">Scrapy</span><span class="chip">Playwright</span><span class="chip">REST APIs</span></div></div>
-      <div class="lane reveal"><div class="bar" style="background:var(--teal)"></div><div class="k">transform</div><h3>Pipelines &amp; orchestration</h3><p>Airflow DAGs, idempotent loads, entity resolution across many sources, and LLM-assisted classification with human review.</p><div class="chips"><span class="chip">Airflow</span><span class="chip">Python</span><span class="chip">pandas</span></div></div>
-      <div class="lane reveal"><div class="bar" style="background:var(--amber)"></div><div class="k">validate</div><h3>Data quality</h3><p>Column-level expected-value tests, coverage and health metrics, shadow runs before anything is promoted to primary.</p><div class="chips"><span class="chip">pytest</span><span class="chip">SQL</span><span class="chip">metrics</span></div></div>
-      <div class="lane reveal"><div class="bar" style="background:var(--rose)"></div><div class="k">serve</div><h3>Warehouse &amp; apps</h3><p>Modeled warehouse tables, semantic layers, dashboards and small internal apps that put numbers in front of decision-makers.</p><div class="chips"><span class="chip">Redshift</span><span class="chip">Postgres</span><span class="chip">Snowflake</span></div></div>
-    </div>
+<div class="entry">
+  <div class="d">2024 to 2025</div>
+  <div>
+    <h3>Database Engineer</h3>
+    <p class="where">University of York History Society (contract, remote)</p>
+    <ul>
+      <li>Built a research database of historical ship, crew and voyage records from scanned archives. The pipeline extracts tables from PDFs, cleans and links records with rules and LLMs, and supports route analysis.</li>
+      <li>Tuned Oracle PL/SQL queries, and built notebooks and dashboards so historians could explore the data without writing SQL.</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section id="experience" style="padding-top:40px">
-  <div class="wrap">
-    <div class="eyebrow reveal">// 02 — experience</div>
-    <h2 class="reveal">Run history.</h2>
-    <p class="sub reveal">Seven years across industry and research. Click a run to expand it.</p>
-    <div class="runs reveal">
-      <div class="runs-head"><div class="dots"><i></i><i></i><i></i></div><span>career_dag · 7 runs · all succeeded</span></div>
-
-      <div class="run open">
-        <div class="when">2026 — now<br><span class="state live">● running</span></div>
-        <div>
-          <h3>Data Engineer</h3>
-          <div class="org">Hifyre · Toronto</div>
-          <p class="sum">Retail data platform: I build and own the core data systems behind the company's product catalogs, purchasing, pricing and market intelligence.</p>
-          <ul>
-            <li>Migrated a fleet of legacy batch jobs onto <b>Apache Airflow</b>, with reusable operators and tested delete-insert load patterns.</li>
-            <li>Built a multi-source <b>master product catalog</b>: taxonomy loader, priority-based unify-merge, variant grouping with stable IDs across runs.</li>
-            <li>Put <b>LLMs in the loop</b> for classification: deterministic rules first, model fallback, incremental cache, shadow → primary promotion behind an env flag, and a human review queue.</li>
-            <li>Cut the catalog's merge step from <b>22 minutes to under 1</b>; split a monolithic pipeline into maintainable modules.</li>
-            <li>Hardened a large crawling platform: API-first extraction, short-circuiting doomed requests, blocking media to cut proxy spend, and structured crawl events shipped to S3 and the warehouse.</li>
-            <li>Contributed to the purchasing team's operations platform: assortment analytics, replenishment ordering, transfers, a daily retail price engine, and partner billing, all syncing back to the warehouse.</li>
-            <li>Built a Prophet-based pipeline that spreads budgets into daily targets, plus an actual-vs-target planning app with variance bands.</li>
-            <li>Added a column-level data-quality testing layer, and wrote the team's <b>Data Systems Handbook</b> covering the intent, design decisions and contracts between systems.</li>
-          </ul>
-          <div class="chips"><span class="chip">Airflow</span><span class="chip">Python</span><span class="chip">Redshift</span><span class="chip">AWS S3</span><span class="chip">LLMs</span><span class="chip">Scrapy</span><span class="chip">Playwright</span><span class="chip">Docker</span><span class="chip">Prophet</span><span class="chip">LookML</span></div>
-        </div>
-        <span class="toggle">▶</span>
-      </div>
-
-      <div class="run">
-        <div class="when">2024 — 2025<br><span class="state done">✓ succeeded</span></div>
-        <div>
-          <h3>Database Engineer</h3>
-          <div class="org">University of York History Society · maritime history research</div>
-          <p class="sum">Turned centuries-old crew rolls and voyage logs into a queryable research database.</p>
-          <ul>
-            <li>Engineered a scalable pipeline to process and structure <b>2,000,000+</b> ship records, mixing LLMs with rule-based analyzers.</li>
-            <li>Built a PDF-to-table extraction pipeline with integrity checks, aggregation and formatting stages for scanned primary sources.</li>
-            <li>Tuned Oracle PL/SQL queries to cut retrieval times, and built dashboards and notebooks so historians could filter, map and visualize voyages without writing code.</li>
-          </ul>
-          <div class="chips"><span class="chip">Oracle PL/SQL</span><span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">NetworkX</span><span class="chip">Jupyter</span></div>
-        </div>
-        <span class="toggle">▶</span>
-      </div>
-
-      <div class="run">
-        <div class="when">2023 — 2024<br><span class="state done">✓ succeeded</span></div>
-        <div>
-          <h3>AI Specialist</h3>
-          <div class="org">Caltech · medical research collaboration</div>
-          <p class="sum">Owned the ML components of a medical research project.</p>
-          <ul>
-            <li>Raised anomaly-detection precision to <b>89%</b> on medical data.</li>
-            <li>Co-authored a paper with the research team.</li>
-          </ul>
-          <div class="chips"><span class="chip">Anomaly detection</span><span class="chip">scikit-learn</span><span class="chip">Deep learning</span></div>
-        </div>
-        <span class="toggle">▶</span>
-      </div>
-
-      <div class="run">
-        <div class="when">2022 — 2024<br><span class="state done">✓ succeeded</span></div>
-        <div>
-          <h3>Software &amp; Data Research Assistant</h3>
-          <div class="org">Western University · MSc thesis</div>
-          <p class="sum">Thesis at the intersection of software engineering and ML: predicting the commits that introduce bugs.</p>
-          <ul>
-            <li>Built a novel framework for predicting bug-inducing commits that improved accuracy by <b>12%</b>. It was published at <b>IEEE COMPSAC 2025</b>.</li>
-            <li>Mined software repositories at scale through the GitHub API to build labeled datasets.</li>
-            <li>Teaching assistant for computer science courses.</li>
-          </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">MSR</span><span class="chip">ML</span><span class="chip">UML</span></div>
-        </div>
-        <span class="toggle">▶</span>
-      </div>
-
-      <div class="run">
-        <div class="when">2021 — 2022<br><span class="state done">✓ succeeded</span></div>
-        <div>
-          <h3>Machine Learning Researcher</h3>
-          <div class="org">Sharif University of Technology</div>
-          <p class="sum">Defect prediction research.</p>
-          <ul>
-            <li>Developed a hybrid defect-prediction model reaching <b>86.1%</b> accuracy, outperforming baseline classifiers on the PROMISE dataset.</li>
-            <li>Teaching assistant for several courses from 2019 to 2022, and research collaborations with three professors.</li>
-          </ul>
-          <div class="chips"><span class="chip">Feature engineering</span><span class="chip">Ensembles</span><span class="chip">Model evaluation</span></div>
-        </div>
-        <span class="toggle">▶</span>
-      </div>
-
-      <div class="run">
-        <div class="when">2021<br><span class="state done">✓ succeeded</span></div>
-        <div>
-          <h3>Quantitative Developer</h3>
-          <div class="org">BourseCodal · Sharif University · Remote</div>
-          <p class="sum">Data engineering and algorithmic trading for an equity analytics platform.</p>
-          <ul>
-            <li>Designed ETL pipelines that aggregated and transformed financial data for <b>real-time</b> analytics dashboards.</li>
-            <li>Built a stock-market analysis web platform with crawlers for equity data collection.</li>
-            <li>Researched and developed algorithmic trading strategies.</li>
-          </ul>
-          <div class="chips"><span class="chip">Django</span><span class="chip">ETL</span><span class="chip">Web crawling</span><span class="chip">Data mining</span></div>
-        </div>
-        <span class="toggle">▶</span>
-      </div>
-
-      <div class="run">
-        <div class="when">2019<br><span class="state done">✓ succeeded</span></div>
-        <div>
-          <h3>Business Intelligence Developer → Team Lead</h3>
-          <div class="org">ParsPooyesh · Tehran</div>
-          <p class="sum">Started as an intern and became the youngest team lead in the BI department.</p>
-          <ul>
-            <li>Engineered a high-performance <b>SQL-to-NoSQL converter</b> in Go to make backend storage more flexible and scalable.</li>
-            <li>Led fraud-detection and personalized-recommendation systems that improved customer targeting and retention by <b>7%</b>.</li>
-          </ul>
-          <div class="chips"><span class="chip">Go</span><span class="chip">SQL</span><span class="chip">MongoDB</span><span class="chip">BI</span><span class="chip">Fraud detection</span></div>
-        </div>
-        <span class="toggle">▶</span>
-      </div>
-    </div>
+<div class="entry">
+  <div class="d">2022 to 2024</div>
+  <div>
+    <h3>Research Assistant, MSc</h3>
+    <p class="where">Western University, London, Ontario</p>
+    <ul>
+      <li>Thesis on predicting bug-inducing commits from code-quality metrics, published at IEEE COMPSAC 2025 (see Research).</li>
+      <li>Teaching assistant for computer science courses.</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section id="projects" style="padding-top:40px">
-  <div class="wrap">
-    <div class="eyebrow reveal">// 03 — selected projects</div>
-    <h2 class="reveal">Things I've built for fun and for science.</h2>
-    <p class="sub reveal">Open-source work from my GitHub. Filter by what you care about.</p>
-    <div class="filters reveal" id="filters">
-      <button class="on" data-f="all">all</button>
-      <button data-f="data">data-eng</button>
-      <button data-f="llm">llm</button>
-      <button data-f="quant">quant</button>
-      <button data-f="research">research</button>
-    </div>
-    <div class="grid" id="grid">
-
-      <article class="card feature reveal" data-t="data research">
-        <div class="top"><div class="ic">⚓</div><a class="gh" href="https://github.com/sinatav/ship_records" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>Ship Records: a maritime history database</h3>
-        <p>A data pipeline that reconstructs historical voyages from noisy archival records. It deduplicates ships, persons and places, extracts structure from free-text remarks, splits voyages on re-embarkation, and builds a route graph to estimate sea-route probabilities.</p>
-        <div class="flow"><span>scanned rolls</span><em>→</em><span>PDF tables</span><em>→</em><span>clean + fix rules</span><em>→</em><span>joined tables</span><em>→</em><span>route graph</span></div>
-        <div class="kpi">2,000,000+ records · 40+ cleaning stages</div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Graphs</span><span class="chip">Oracle</span></div>
-      </article>
-
-      <article class="card reveal" data-t="llm quant">
-        <div class="top"><div class="ic">📰</div><a class="gh" href="https://github.com/sinatav/market-news-llm" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>Market News → LLM Signals</h3>
-        <p>An LLM-first pipeline that turns news into structured market-impact reasoning and trading signals, with price context from stocks and crypto, served through FastAPI.</p>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">DeepSeek</span><span class="chip">yfinance</span><span class="chip">ccxt</span><span class="chip">Docker</span></div>
-      </article>
-
-      <article class="card reveal" data-t="quant">
-        <div class="top"><div class="ic">∑</div><a class="gh" href="https://github.com/sinatav/option_pricing_models" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>Option Pricing Models</h3>
-        <p>Ten pricing engines implemented from scratch and compared side by side: Black-Scholes, CRR binomial, trinomial, finite differences, Monte Carlo, Heston, local volatility, and FFT pricing with vol surfaces.</p>
-        <div class="chips"><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">Stochastic calc</span></div>
-      </article>
-
-      <article class="card reveal" data-t="llm research">
-        <div class="top"><div class="ic">🧠</div><a class="gh" href="https://github.com/sinatav/llm_edu" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>miniGPT from scratch</h3>
-        <p>A small GPT built piece by piece: character tokenizer, n-gram baseline, self-attention, transformer blocks and a training loop on Shakespeare.</p>
-        <div class="chips"><span class="chip">PyTorch</span><span class="chip">Transformers</span></div>
-      </article>
-
-      <article class="card reveal" data-t="quant data">
-        <div class="top"><div class="ic">📈</div><a class="gh" href="https://github.com/sinatav/backtracking" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>Hybrid Signal Engine</h3>
-        <p>A backtesting pipeline with a pluggable strategy base (RSI, MACD, Bollinger, ATR, CCI, ROC, stochastic) and a hybrid engine that combines their votes.</p>
-        <div class="chips"><span class="chip">pandas</span><span class="chip">Strategy pattern</span><span class="chip">Backtesting</span></div>
-      </article>
-
-      <article class="card reveal" data-t="quant">
-        <div class="top"><div class="ic">🏦</div><a class="gh" href="https://github.com/sinatav/finance_calc" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>Quant Finance Toolkit</h3>
-        <p>Bonds, options, hedging simulation, CAPM and the efficient frontier, plus forecasting with ARIMA, GARCH, Kalman filters and neural nets, all behind a GUI.</p>
-        <div class="chips"><span class="chip">statsmodels</span><span class="chip">scikit-learn</span><span class="chip">Tkinter</span></div>
-      </article>
-
-      <article class="card reveal" data-t="llm">
-        <div class="top"><div class="ic">📝</div><a class="gh" href="https://github.com/sinatav/llm-readme-gen" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>LLM README Generator</h3>
-        <p>A CLI that analyzes a repository's structure and code, then drafts complete documentation with an LLM, using an analyzer, a builder and templates.</p>
-        <div class="chips"><span class="chip">CLI</span><span class="chip">LLM client</span><span class="chip">pytest</span></div>
-      </article>
-
-      <article class="card reveal" data-t="llm">
-        <div class="top"><div class="ic">💬</div><a class="gh" href="https://github.com/sinatav/sentiment_analysis_llm" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>LLM Sentiment Chain</h3>
-        <p>A tested, configurable chain for sentiment classification with pluggable LLM clients.</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Prompting</span><span class="chip">pytest</span></div>
-      </article>
-
-      <article class="card wide reveal" data-t="research data">
-        <div class="top"><div class="ic">🔎</div><a class="gh" href="https://github.com/sinatav/msr_nova" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-        <h3>Mining Software Repositories</h3>
-        <p>Repository mining with the GitHub API, plus a Stack Overflow user-behavior study that ranks users on five activity metrics with autorank.</p>
-        <div class="chips"><span class="chip">GitHub API</span><span class="chip">Stats</span><span class="chip">Jupyter</span></div>
-      </article>
-
-    </div>
+<div class="entry">
+  <div class="d">2023 to 2024</div>
+  <div>
+    <h3>AI Specialist</h3>
+    <p class="where">Caltech, medical research project</p>
+    <ul>
+      <li>Built the anomaly-detection models, which reached 89% precision, and co-authored the resulting paper.</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section id="research" style="padding-top:40px">
-  <div class="wrap">
-    <div class="eyebrow reveal">// 04 — research &amp; education</div>
-    <h2 class="reveal">Research roots.</h2>
-    <p class="sub reveal">My research taught me to measure before claiming, and that habit carries into every pipeline I build.</p>
-    <div class="research">
-      <a class="paper reveal" href="https://ieeexplore.ieee.org/abstract/document/11126448" target="_blank" rel="noopener"><div class="tag">IEEE COMPSAC 2025 · conference paper ↗</div><h3>Predicting Bug Inducing Commits Using Commit-State Transition Analysis</h3><p>With Kostas Kontogiannis. Each commit becomes a vector of quality and technical-debt metrics. Commit sequences form a state-transition model that flags the paths most likely to lead to a bug-inducing commit, in real time as code is committed.</p><div class="big">Shift-left<span>early warnings, at commit time</span></div></a>
-      <a class="paper reveal" href="https://www.proquest.com/openview/2e60d73adb0208a0578061d95e9dbe23/1?pq-origsite=gscholar&cbl=18750&diss=y" target="_blank" rel="noopener"><div class="tag">MSc thesis · Western University, 2024 ↗</div><h3>Framework for Bug Inducing Commit Prediction Using Quality Metrics</h3><p>The thesis behind the paper: mining repository history and quality metrics to predict defects before they ship.</p><div class="big">+12%<span>accuracy vs. prior approaches</span></div></a>
-      <div class="paper reveal"><div class="tag">co-authored · medical AI</div><h3>Anomaly detection on medical data</h3><p>The ML components of a Caltech medical research project, from feature engineering through evaluation.</p><div class="big">89%<span>precision</span></div></div>
-      <div class="paper reveal"><div class="tag">research · defect prediction</div><h3>Hybrid defect-prediction model</h3><p>An ensemble approach that outperformed baseline classifiers on the PROMISE benchmark.</p><div class="big">86.1%<span>accuracy</span></div></div>
-    </div>
-    <div class="edu">
-      <div class="reveal"><div class="y">2022 — 2024</div><h4>MSc, Computer Science</h4><p>Western University · London, Ontario</p></div>
-      <div class="reveal"><div class="y">2017 — 2022</div><h4>BSc, Computer Science &amp; Engineering</h4><p>Sharif University of Technology · Tehran</p><p style="margin-top:8px;color:var(--amber);font-size:13.5px">Ranked 55th of about 140,000 in the national entrance exam (top 0.04%)</p></div>
-    </div>
+<div class="entry">
+  <div class="d">2021 to 2022</div>
+  <div>
+    <h3>Machine Learning Researcher</h3>
+    <p class="where">Sharif University of Technology</p>
+    <ul>
+      <li>A hybrid defect-prediction model reaching 86.1% accuracy on the PROMISE dataset.</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section id="toolbox" style="padding-top:40px">
-  <div class="wrap">
-    <div class="eyebrow reveal">// toolbox</div>
-    <h2 class="reveal">What's in the toolbox.</h2>
-    <div class="tools">
-      <div class="tool reveal"><h4>&gt; languages</h4>
-        <div class="skill"><div class="n">Python<span>daily</span></div><div class="t"><i data-w="96"></i></div></div>
-        <div class="skill"><div class="n">SQL · PL/SQL · PL/pgSQL<span>daily</span></div><div class="t"><i data-w="93"></i></div></div>
-        <div class="skill"><div class="n">Go<span>shipped</span></div><div class="t"><i data-w="65"></i></div></div>
-        <div class="skill"><div class="n">Java · C++ · R<span>fluent</span></div><div class="t"><i data-w="62"></i></div></div>
-        <div class="skill"><div class="n">Bash<span>daily</span></div><div class="t"><i data-w="78"></i></div></div>
-      </div>
-      <div class="tool reveal"><h4>&gt; data platform</h4>
-        <div class="skill"><div class="n">Airflow · ETL design<span>production</span></div><div class="t"><i data-w="92"></i></div></div>
-        <div class="skill"><div class="n">Redshift · Snowflake · Postgres<span>production</span></div><div class="t"><i data-w="88"></i></div></div>
-        <div class="skill"><div class="n">Oracle · MongoDB<span>production</span></div><div class="t"><i data-w="76"></i></div></div>
-        <div class="skill"><div class="n">AWS · GCP · Azure<span>hands-on</span></div><div class="t"><i data-w="74"></i></div></div>
-        <div class="skill"><div class="n">Docker · Git · CI<span>daily</span></div><div class="t"><i data-w="84"></i></div></div>
-      </div>
-      <div class="tool reveal"><h4>&gt; ml &amp; analytics</h4>
-        <div class="skill"><div class="n">pandas · NumPy · scikit-learn<span>daily</span></div><div class="t"><i data-w="94"></i></div></div>
-        <div class="skill"><div class="n">LLMs in pipelines<span>production</span></div><div class="t"><i data-w="88"></i></div></div>
-        <div class="skill"><div class="n">Anomaly detection · NLP<span>published</span></div><div class="t"><i data-w="82"></i></div></div>
-        <div class="skill"><div class="n">Deep learning<span>research</span></div><div class="t"><i data-w="74"></i></div></div>
-        <div class="skill"><div class="n">BI · dashboards · LookML<span>production</span></div><div class="t"><i data-w="80"></i></div></div>
-      </div>
-    </div>
+<div class="entry">
+  <div class="d">2021</div>
+  <div>
+    <h3>Quantitative Developer</h3>
+    <p class="where">BourseCodal, Tehran (remote)</p>
+    <ul>
+      <li>ETL pipelines and crawlers for equity market data, feeding live analytics dashboards, plus trading strategy research.</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section id="human" style="padding-top:40px">
-  <div class="wrap human">
-    <div class="reveal">
-      <div class="eyebrow">// off the clock</div>
-      <p class="quote">I have two names, <em>Sina</em> and <em>Alireza</em>, and far too many hobbies. Most of them involve fixing, tuning, or capturing something by hand.</p>
-    </div>
-    <div class="hobbies reveal">
-      <div class="hobby"><b>🎻</b>Violinist</div>
-      <div class="hobby"><b>🎞️</b>Film photography</div>
-      <div class="hobby"><b>🏕️</b>Hiking &amp; camping</div>
-      <div class="hobby"><b>🪚</b>Woodworking</div>
-      <div class="hobby"><b>🧩</b>Logic puzzles</div>
-      <div class="hobby"><b>📚</b>Avid reader</div>
-      <div class="hobby"><b>🍳</b>Kitchen experiments</div>
-      <div class="hobby"><b>🐾</b>Animal welfare</div>
-    </div>
+<div class="entry">
+  <div class="d">2019</div>
+  <div>
+    <h3>Business Intelligence Developer</h3>
+    <p class="where">ParsPooyesh, Tehran</p>
+    <ul>
+      <li>Started as an intern and ended the year leading the BI team.</li>
+      <li>Wrote a SQL-to-NoSQL converter in Go, and worked on fraud detection and a recommender that improved retention by 7%.</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="eyebrow reveal">// 05 — contact</div>
-    <h2 class="reveal">Got messy data?<br><span style="color:var(--teal)">Let's talk.</span></h2>
-    <p class="sub reveal">Email, call, or find me online. I'm always happy to chat about data platforms, pipelines with LLMs in them, or a good film camera.</p>
-    <div class="cta reveal">
-      <a class="btn primary" href="mailto:stavakkoli1999@gmail.com">stavakkoli1999@gmail.com</a>
-      <a class="btn ghost" href="mailto:sina@hifyre.com">sina@hifyre.com</a>
-      <a class="btn ghost" href="tel:+15488813684">+1 (548) 881-3684</a>
-    </div>
-    <div class="cta reveal" style="margin-top:14px">
-      <a class="btn ghost" href="https://www.linkedin.com/in/sinatav/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/sinatav" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="https://ieeexplore.ieee.org/abstract/document/11126448" target="_blank" rel="noopener">IEEE paper</a>
-    </div>
-  </div>
-</section>
+<h2>Research</h2>
 
-<footer>
-  <div class="wrap"><span>© <span id="yr"></span> Sina (Alireza) Tavakkoli</span><span>built by hand · no frameworks · status: <span style="color:#34d399">healthy</span></span></div>
-</footer>
+<div class="pub">
+  <div class="t"><a href="https://ieeexplore.ieee.org/abstract/document/11126448">Predicting Bug Inducing Commits Using Commit-State Transition Analysis</a></div>
+  <div class="m">Alireza Tavakkoli Barzoki, Kostas Kontogiannis. IEEE COMPSAC 2025, Toronto.</div>
+</div>
 
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('yr').textContent = new Date().getFullYear();
+<div class="pub">
+  <div class="t"><a href="https://www.proquest.com/openview/2e60d73adb0208a0578061d95e9dbe23/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">Framework for Bug Inducing Commit Prediction Using Quality Metrics</a></div>
+  <div class="m">MSc thesis, Western University, 2024.</div>
+</div>
 
-  // nav border
-  const nav = document.getElementById('nav');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), {passive:true});
+<p>The idea in both: describe every commit as a vector of quality and technical-debt metrics, then model how a codebase moves from state to state. Some paths through that model lead to bugs far more often than others, so you can warn a developer at commit time.</p>
 
-  // ---------- hero DAG animation ----------
-  const cv = document.getElementById('dag'), ctx = cv.getContext('2d');
-  let W, H, nodes = [], edges = [], packets = [], dpr = Math.min(devicePixelRatio || 1, 2);
-  const cols = ['#a78bfa','#5eead4','#5eead4','#fbbf24','#fb7185'];
-  const layers = [
-    ['crawl','api','pdf','csv','sftp'],
-    ['extract','parse'],
-    ['clean','dedupe','classify'],
-    ['validate','merge'],
-    ['warehouse','dash','model']
-  ];
-  function build(){
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    nodes = []; edges = [];
-    const x0 = W < 900 ? W*0.08 : W*0.6, x1 = W*0.93;
-    layers.forEach((L, li) => {
-      const x = x0 + (x1-x0) * li/(layers.length-1);
-      L.forEach((name, i) => {
-        const y = H*0.18 + (H*0.64) * (L.length === 1 ? .5 : i/(L.length-1));
-        nodes.push({x, y, name, li, c: cols[li], r: li===4?6:4.5, glow:0});
-      });
-    });
-    const byL = l => nodes.filter(n => n.li === l);
-    for (let l = 0; l < layers.length-1; l++) {
-      const A = byL(l), B = byL(l+1);
-      A.forEach((a, i) => {
-        const t = Math.round(i * (B.length-1) / Math.max(1, A.length-1));
-        edges.push([a, B[t]]);
-        if (Math.random() < .45) edges.push([a, B[(t+1)%B.length]]);
-      });
-      B.forEach(b => { if (!edges.some(e => e[1] === b)) edges.push([A[0], b]); });
-    }
-  }
-  function curve(a, b, t){
-    const mx = (a.x+b.x)/2;
-    const u = 1-t;
-    return {
-      x: u*u*u*a.x + 3*u*u*t*mx + 3*u*t*t*mx + t*t*t*b.x,
-      y: u*u*u*a.y + 3*u*u*t*a.y + 3*u*t*t*b.y + t*t*t*b.y
-    };
-  }
-  function spawn(){
-    const starts = edges.filter(e => e[0].li === 0);
-    const e = starts[Math.random()*starts.length|0];
-    packets.push({e, t:0, s: .006 + Math.random()*.006});
-  }
-  function frame(){
-    ctx.clearRect(0,0,W,H);
-    ctx.lineWidth = 1;
-    edges.forEach(([a,b]) => {
-      ctx.strokeStyle = 'rgba(94,234,212,0.13)';
-      ctx.beginPath(); ctx.moveTo(a.x,a.y);
-      const mx = (a.x+b.x)/2; ctx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y); ctx.stroke();
-    });
-    if (!reduce && Math.random() < .09 && packets.length < 40) spawn();
-    packets = packets.filter(p => {
-      p.t += p.s;
-      if (p.t >= 1) {
-        const b = p.e[1]; b.glow = 1;
-        const next = edges.filter(e => e[0] === b);
-        if (next.length) { p.e = next[Math.random()*next.length|0]; p.t = 0; }
-        else return false;
-      }
-      const q = curve(p.e[0], p.e[1], p.t);
-      ctx.fillStyle = p.e[0].c; ctx.shadowColor = p.e[0].c; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.arc(q.x,q.y,2.2,0,7); ctx.fill(); ctx.shadowBlur = 0;
-      return true;
-    });
-    ctx.font = '11px "JetBrains Mono", monospace';
-    nodes.forEach(n => {
-      n.glow *= .94;
-      ctx.fillStyle = '#0b0f14'; ctx.strokeStyle = n.c; ctx.lineWidth = 1.5;
-      ctx.shadowColor = n.c; ctx.shadowBlur = 6 + n.glow*18;
-      ctx.beginPath(); ctx.arc(n.x,n.y,n.r + n.glow*2,0,7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.fillStyle = `rgba(139,155,171,${.55 + n.glow*.45})`;
-      ctx.fillText(n.name, n.x + 10, n.y + 4);
-    });
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  build(); frame();
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); packets = []; if (reduce) frame(); }, 150); });
+<h2>Side projects</h2>
 
-  // ---------- terminal typing ----------
-  const term = document.getElementById('term');
-  const lines = [
-    ['$ ', 'airflow dags trigger make_data_trustworthy'],
-    ['', '<span class="ok">✓</span> extract → clean → validate → serve   <span class="ok">success</span> in 0.4s'],
-  ];
-  if (reduce) {
-    term.innerHTML = lines.map(l => `<div><span class="p">${l[0]}</span>${l[1]}</div>`).join('');
-  } else {
-    let li = 0, ci = 0;
-    term.innerHTML = '<div><span class="p">$ </span><span id="t0"></span><span class="cursor"></span></div>';
-    const t0 = document.getElementById('t0');
-    const type = () => {
-      const s = lines[0][1];
-      if (ci <= s.length) { t0.textContent = s.slice(0, ci++); setTimeout(type, 38 + Math.random()*40); }
-      else setTimeout(() => {
-        term.querySelector('.cursor').remove();
-        term.insertAdjacentHTML('beforeend', `<div>${lines[1][1]}</div>`);
-      }, 500);
-    };
-    setTimeout(type, 600);
-  }
+<p class="proj"><a href="https://github.com/sinatav/market-news-llm">market-news-llm</a>: <span>reads market news, asks an LLM what it means for a ticker, and serves the result over FastAPI.</span></p>
+<p class="proj"><a href="https://github.com/sinatav/option_pricing_models">option_pricing_models</a>: <span>ten ways to price an option, from Black-Scholes to Heston and FFT, written from scratch to compare.</span></p>
+<p class="proj"><a href="https://github.com/sinatav/llm_edu">llm_edu</a>: <span>a tiny GPT built step by step, to understand attention properly.</span></p>
+<p class="proj"><a href="https://github.com/sinatav/finance_calc">finance_calc</a>: <span>bonds, portfolio theory and time-series forecasting in one small toolkit.</span></p>
+<p class="proj"><a href="https://github.com/sinatav/backtracking">backtracking</a>: <span>a backtester where indicator strategies vote on trades.</span></p>
+<p class="proj"><a href="https://github.com/sinatav/ship_records">ship_records</a>: <span>analysis notebooks from the ship records project.</span></p>
 
-  // ---------- reveal + counters + skill bars ----------
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target; el.classList.add('in'); io.unobserve(el);
-    el.querySelectorAll('[data-count]').forEach(c => {
-      const end = +c.dataset.count, t0 = performance.now(), d = 1400;
-      const step = now => { const k = Math.min(1, (now - t0)/d); c.textContent = Math.round(end * (1 - Math.pow(1-k, 3))); if (k < 1) requestAnimationFrame(step); };
-      reduce ? (c.textContent = end) : requestAnimationFrame(step);
-    });
-    el.querySelectorAll('[data-w]').forEach(b => setTimeout(() => b.style.width = b.dataset.w + '%', 150));
-  }), {threshold:.15});
-  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+<h2>Education</h2>
 
-  // ---------- experience toggles ----------
-  document.querySelectorAll('.run').forEach(r => r.addEventListener('click', e => { if (!e.target.closest('a')) r.classList.toggle('open'); }));
+<div class="entry">
+  <div class="d">2022 to 2024</div>
+  <div><h3>MSc, Computer Science</h3><p class="where">Western University</p></div>
+</div>
+<div class="entry">
+  <div class="d">2017 to 2022</div>
+  <div><h3>BSc, Computer Engineering</h3><p class="where">Sharif University of Technology. Admitted after placing 55th of about 140,000 in Iran's national entrance exam.</p></div>
+</div>
 
-  // ---------- project filters ----------
-  const btns = document.querySelectorAll('#filters button'), cards = document.querySelectorAll('#grid .card');
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.classList.toggle('on', x === b));
-    const f = b.dataset.f;
-    cards.forEach(c => c.classList.toggle('hide', f !== 'all' && !c.dataset.t.split(' ').includes(f)));
-  }));
+<h2>Otherwise</h2>
 
-  // ---------- card spotlight ----------
-  cards.forEach(c => c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }));
-})();
-</script>
+<p>I go by Sina, and also by Alireza, so you'll see both names on my papers and profiles. I play the violin, shoot film, and do some woodworking. When I can, I'm hiking or camping. I care a lot about animal welfare.</p>
+
+<h2>Contact</h2>
+
+<p>Email is best: <a href="mailto:stavakkoli1999@gmail.com">stavakkoli1999@gmail.com</a>, or <a href="mailto:sina@hifyre.com">sina@hifyre.com</a> for work.<br>
+Phone: <a href="tel:+15488813684">+1 (548) 881-3684</a></p>
+
+<footer>Sina (Alireza) Tavakkoli · Ontario, Canada</footer>
+
+</main>
 </body>
 </html>
