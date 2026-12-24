@@ -4,54 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sina Tavakkoli · Data Engineer</title>
-<meta name="description" content="Sina (Alireza) Tavakkoli, data engineer at Hifyre in Toronto. I build data systems people make real decisions with.">
+<meta name="description" content="Sina (Alireza) Tavakkoli, Data Engineer at Hifyre in Toronto. Sharif University of Technology and Western University. I build data systems people make real decisions with.">
 <meta property="og:title" content="Sina Tavakkoli · Data Engineer">
 <meta property="og:description" content="I build data systems people make real decisions with.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23173f3b'/><circle cx='10' cy='11' r='3' fill='%23f7f5f0'/><circle cx='10' cy='21' r='3' fill='%23f7f5f0'/><circle cx='22' cy='16' r='3.5' fill='%23e07a3f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f7f5f0; --card:#fffdf9; --ink:#1a1a18; --soft:#55534e; --faint:#8b8880;
   --rule:#e3dfd6; --teal:#1f6f68; --teal-l:#d9ebe8; --orange:#e07a3f; --orange-l:#fbe6d9;
-  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --display:"Bricolage Grotesque",Inter,system-ui,sans-serif; --sans:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+@media(max-width:560px){.wrap{padding:0 20px}}
 
 /* header */
-header.top{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-.mark{font-weight:600;text-decoration:none;font-size:15px}
-.mark span{color:var(--faint);font-weight:400}
-header nav{display:flex;gap:26px;font-size:14.5px}
-header nav a{text-decoration:none;color:var(--soft)}
-header nav a:hover{color:var(--ink)}
-@media(max-width:640px){header nav{gap:16px;font-size:14px}header nav a.hide-sm{display:none}}
+header.top{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:16px}
+.mark{font-family:var(--display);font-weight:700;text-decoration:none;font-size:17px;white-space:nowrap}
+.mark span{color:var(--faint);font-weight:500}
+header nav{display:flex;gap:6px;align-items:center;font-size:14.5px}
+header nav a{text-decoration:none;color:var(--soft);padding:7px 11px;border-radius:8px}
+header nav a:hover{background:#eeebe4;color:var(--ink)}
+header nav a.on{color:var(--ink);background:#eeebe4}
+header nav a.cta{background:var(--ink);color:var(--paper);margin-left:6px}
+header nav a.cta:hover{background:var(--teal)}
+@media(max-width:760px){header nav a.hide-sm{display:none}.mark span{display:none}}
 
 /* hero */
-.hero{padding:76px 0 30px}
-.hello{font-family:var(--mono);font-size:13.5px;color:var(--teal);margin:0 0 18px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,80px);line-height:1.02;letter-spacing:-.015em;margin:0;max-width:16ch}
-h1 em{font-style:italic;color:var(--teal)}
-.summary{font-size:19px;line-height:1.6;color:var(--soft);max-width:60ch;margin:28px 0 0}
+.hero{padding:70px 0 0}
+.hello{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--soft);margin:0 0 20px;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:5px 14px 5px 8px}
+.hello i{width:22px;height:22px;border-radius:50%;background:var(--teal);display:inline-block;position:relative}
+.hello i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--paper)}
+h1{font-family:var(--display);font-weight:750;font-size:clamp(40px,6vw,74px);line-height:1.02;letter-spacing:-.035em;margin:0;max-width:17ch}
+h1 em{font-style:normal;color:var(--teal);background:linear-gradient(transparent 68%,var(--teal-l) 68%,var(--teal-l) 92%,transparent 92%)}
+.summary{font-size:19px;line-height:1.6;color:var(--soft);max-width:62ch;margin:26px 0 0}
 .summary b{color:var(--ink);font-weight:500}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none}
-.facts li{font-size:14px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--soft)}
-.facts li b{color:var(--ink);font-weight:500}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;font-size:15.5px;padding:11px 18px;border-radius:10px;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:var(--teal);border-color:var(--teal)}
+.btn:hover{transform:translateY(-1px)}
+.btn.light:hover{background:var(--ink);color:var(--paper)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:44px 0 0;padding:0;list-style:none;border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden}
+.facts li{padding:16px 18px;border-right:1px solid var(--rule)}
+.facts li:last-child{border-right:0}
+.facts .v{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.facts .l{font-size:13.5px;color:var(--soft);margin-top:2px}
+@media(max-width:820px){.facts{grid-template-columns:1fr 1fr}.facts li:nth-child(2){border-right:0}.facts li:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
 
 /* system map */
-.map{margin:56px 0 0;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px 22px 14px;position:relative}
-.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 4px 6px}
-.map-head h2{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--faint);margin:0;letter-spacing:.02em;text-transform:uppercase}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--soft)}
+.map{margin:22px 0 0;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px 20px 12px}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 4px 8px}
+.map-head h2{font-family:var(--display);font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em}
+.map-head p{margin:0;font-size:13.5px;color:var(--faint)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);margin:0 4px 4px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .scroll svg{min-width:760px}
+.swipe{display:none;font-size:12.5px;color:var(--faint);margin:6px 4px 0}
+@media(max-width:800px){.swipe{display:block}}
 svg{display:block;width:100%;height:auto}
 svg text{font-family:var(--sans)}
 svg .t{font-size:15px;font-weight:600;fill:var(--ink)}
@@ -59,50 +78,86 @@ svg .s{font-family:var(--mono);font-size:11px;fill:var(--faint)}
 svg .ext rect{fill:#f2efe8;stroke:#d8d3c8}
 svg .own rect{fill:var(--teal-l);stroke:var(--teal)}
 svg .own .t{fill:#123f3b}
-svg a .own rect{transition:fill .2s}
-svg a:hover .own rect{fill:#c3e0db}
+svg a{cursor:pointer}
+svg a .own rect{transition:fill .2s,stroke-width .2s}
+svg a:hover .own rect,svg a:focus .own rect{fill:#c3e0db;stroke-width:2}
 .flow{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-dasharray:5 6;animation:dash 1.4s linear infinite}
 .flow.back{stroke:var(--orange)}
 .flow.gray{stroke:#b9b3a6}
 @keyframes dash{to{stroke-dashoffset:-22}}
-@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
 
-/* section heads */
-section{padding:96px 0 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:8px}
-.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1.05;margin:0}
-.sec-head p{margin:0;color:var(--faint);font-size:14.5px;max-width:42ch;text-align:right}
+/* sections */
+section{padding:100px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--rule)}
+.sec-head h2{font-family:var(--display);font-weight:750;font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.03em;margin:0}
+.sec-head p{margin:0;color:var(--faint);font-size:14.5px;max-width:44ch;text-align:right}
 @media(max-width:700px){.sec-head{display:block}.sec-head p{text-align:left;margin-top:8px}}
+
+/* case index */
+.cindex{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
+@media(max-width:860px){.cindex{grid-template-columns:1fr 1fr}}
+.cindex a{text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;transition:border-color .2s}
+.cindex a:hover{border-color:var(--teal)}
+.cindex .n{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.cindex .t{display:block;font-weight:500;font-size:15px;line-height:1.35;margin-top:2px}
 
 /* case studies */
 .case{display:grid;grid-template-columns:5fr 6fr;gap:56px;padding:56px 0;border-bottom:1px solid var(--rule);align-items:start}
 .case:last-child{border-bottom:0}
-@media(max-width:900px){.case{grid-template-columns:1fr;gap:28px}}
+@media(max-width:900px){.case{grid-template-columns:1fr;gap:26px;padding:44px 0}}
 .num{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
-.case h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;margin:8px 0 6px}
+.case h3{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.12;letter-spacing:-.025em;margin:6px 0 8px}
 .where{font-size:14.5px;color:var(--teal);margin:0 0 18px;font-weight:500}
 .case p{margin:0 0 14px;color:var(--soft)}
 .case p b{color:var(--ink);font-weight:500}
-.dec{margin:20px 0 0;padding:0;list-style:none;border-top:1px dashed var(--rule)}
+.dec-h{font-family:var(--mono);font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;margin:22px 0 4px}
+.dec{margin:0;padding:0;list-style:none}
 .dec li{padding:10px 0 10px 26px;border-bottom:1px dashed var(--rule);position:relative;font-size:15.5px;color:var(--soft)}
+.dec li:first-child{border-top:1px dashed var(--rule)}
 .dec li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:2px;background:var(--orange)}
 .dec li b{color:var(--ink);font-weight:500}
-.outcome{margin-top:20px;display:flex;gap:12px;align-items:baseline;background:var(--orange-l);border-radius:10px;padding:12px 16px;font-size:15.5px}
-.outcome strong{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1;color:#9a4418;white-space:nowrap}
+.outcome{margin-top:20px;display:flex;gap:14px;align-items:center;background:var(--orange-l);border-radius:12px;padding:14px 16px;font-size:15.5px}
+.outcome strong{font-family:var(--display);font-weight:750;font-size:26px;line-height:1;color:#9a4418;white-space:nowrap;letter-spacing:-.02em}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tags span{font-family:var(--mono);font-size:12px;color:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:2px 8px;background:var(--card)}
-.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;background-image:radial-gradient(#e6e1d6 1px,transparent 1px);background-size:18px 18px;position:sticky;top:84px}
-.panel figcaption{font-size:13px;color:var(--faint);margin-top:10px;padding:0 4px}
-.case .more{font-size:15px;font-weight:500;color:var(--teal);text-decoration:none;border-bottom:1px solid currentColor}
+.panel{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;background-image:radial-gradient(#e6e1d6 1px,transparent 1px);background-size:18px 18px;position:sticky;top:86px}
+@media(max-width:900px){.panel{position:static}}
+.panel figcaption{font-size:13.5px;color:var(--soft);margin-top:12px;padding:0 4px}
+.links-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.links-row a{font-size:15px;font-weight:500;color:var(--teal);text-decoration:none;border-bottom:1px solid currentColor}
 
-/* path */
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+@media(max-width:860px){.edu{grid-template-columns:1fr}}
+.school{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:26px;position:relative;overflow:hidden}
+.school .yr{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+.school h3{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.02em;margin:6px 0 2px;line-height:1.2}
+.school .deg{color:var(--teal);font-weight:500;margin:0 0 14px}
+.school ul{margin:0;padding-left:18px;color:var(--soft)}
+.school li{margin:6px 0}
+.school li b{color:var(--ink);font-weight:500}
+.badge{display:inline-flex;align-items:baseline;gap:8px;background:var(--orange-l);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+.badge strong{font-family:var(--display);font-weight:750;font-size:24px;color:#9a4418;letter-spacing:-.02em}
+.badge span{font-size:14px;color:#7a4a2c}
+
+/* experience */
 .path{list-style:none;margin:0;padding:0}
 .path li{display:grid;grid-template-columns:130px 1fr auto;gap:24px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .path .y{font-family:var(--mono);font-size:13px;color:var(--faint)}
 .path .r b{font-weight:600}
 .path .r span{color:var(--soft)}
 .path .k{font-size:14px;color:var(--soft);text-align:right}
-@media(max-width:700px){.path li{grid-template-columns:1fr;gap:2px}.path .k{text-align:left}}
+@media(max-width:760px){.path li{grid-template-columns:1fr;gap:2px}.path .k{text-align:left}}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+@media(max-width:900px){.stack{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.stack{grid-template-columns:1fr}}
+.stack div{border-top:2px solid var(--ink);padding-top:12px}
+.stack h3{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.stack p{margin:0;font-size:15.5px;line-height:1.8;color:var(--soft)}
+.stack p b{color:var(--ink);font-weight:500}
 
 /* side projects */
 .side{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
@@ -111,59 +166,72 @@ section{padding:96px 0 0}
 .side a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 18px 16px;transition:border-color .2s,transform .2s}
 .side a:hover{border-color:var(--teal);transform:translateY(-2px)}
 .side .n{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--teal)}
+.side .n::after{content:" ↗";color:var(--faint)}
 .side p{margin:6px 0 0;font-size:15px;color:var(--soft);line-height:1.5}
 
 /* about + contact */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:28px}
-@media(max-width:860px){.about{grid-template-columns:1fr;gap:20px}}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:6px}}
 .about p{margin:0 0 14px;color:var(--soft)}
 .about p b{color:var(--ink);font-weight:500}
-.contact{padding:110px 0 40px}
-.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;margin:0 0 30px}
-.contact h2 em{color:var(--teal)}
+.contact{padding:110px 0 30px}
+.contact h2{font-family:var(--display);font-weight:750;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.035em;margin:0 0 10px}
+.contact h2 em{font-style:normal;color:var(--teal)}
+.contact .lead{color:var(--soft);margin:0 0 30px;max-width:56ch}
 .clist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:760px){.clist{grid-template-columns:1fr}}
-.clist a{display:block;text-decoration:none;border-top:2px solid var(--ink);padding-top:12px}
+.clist a{display:block;text-decoration:none;border-top:2px solid var(--ink);padding:12px 0 6px}
 .clist a:hover{border-color:var(--teal)}
+.clist a:hover .v{color:var(--teal)}
 .clist .l{font-family:var(--mono);font-size:12px;color:var(--faint);text-transform:uppercase}
 .clist .v{font-size:17px;font-weight:500;margin-top:2px;word-break:break-word}
-.clinks{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
-.clinks a{color:var(--soft)}
+.clinks{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
 footer{border-top:1px solid var(--rule);margin-top:70px;padding:22px 0 40px;font-size:13.5px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--soft)}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#">Sina Tavakkoli <span>· data engineer</span></a>
-    <nav>
+    <a class="mark" href="#top">Sina Tavakkoli <span>· Data Engineer</span></a>
+    <nav aria-label="Sections">
       <a href="#work">Work</a>
-      <a href="#path" class="hide-sm">Path</a>
+      <a href="#education" class="hide-sm">Education</a>
+      <a href="#experience" class="hide-sm">Experience</a>
       <a href="#about" class="hide-sm">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="cta">Contact</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="top">
 
-<section class="hero" style="padding-top:76px">
-  <p class="hello">Hi, I'm Sina. Data engineer at Hifyre, Toronto.</p>
+<section class="hero" style="padding-top:70px">
+  <p class="hello"><i></i>Sina Tavakkoli · Data Engineer at Hifyre, Toronto</p>
   <h1>I build data systems people make <em>real decisions</em> with.</h1>
-  <p class="summary">At Hifyre I own the path from a messy supplier feed to an approved purchase order. That means <b>the product catalog</b> that reconciles every source, <b>the crawlers</b> that watch the market every night, <b>the pipelines</b> that land it all in the warehouse, and much of <b>the purchasing platform</b> our buyers use to order for every store. Before that I published research on predicting bug-inducing commits, built ML models for a Caltech medical project, and spent years on BI and market data.</p>
+  <p class="summary">At Hifyre I own the path from a messy supplier feed to an approved purchase order: <b>the product catalog</b> that reconciles every source, <b>the crawlers</b> that watch the market every night, <b>the pipelines</b> that land it all in the warehouse, and much of <b>the purchasing platform</b> buyers use to order for every store. I trained at <b>Sharif University of Technology</b> and <b>Western University</b>, published research on predicting bug-inducing commits, and built ML models for a Caltech medical project.</p>
+  <div class="hero-actions">
+    <a class="btn dark" href="#work">See the work</a>
+    <a class="btn light" href="mailto:stavakkoli1999@gmail.com">Email me</a>
+    <a class="btn light" href="https://www.linkedin.com/in/sinatav/">LinkedIn</a>
+    <a class="btn light" href="https://github.com/sinatav">GitHub</a>
+  </div>
+
   <ul class="facts">
-    <li><b>~2,000</b> commits at Hifyre in 2026</li>
-    <li><b>IEEE COMPSAC 2025</b> paper</li>
-    <li><b>MSc</b> Computer Science, Western</li>
-    <li>Python · SQL · Airflow · Redshift · dbt · TypeScript</li>
+    <li><div class="v">~2,000</div><div class="l">commits at Hifyre in 2026</div></li>
+    <li><div class="v">IEEE COMPSAC</div><div class="l">2025 paper, first author</div></li>
+    <li><div class="v">55th / 140,000</div><div class="l">national entrance exam, into Sharif</div></li>
+    <li><div class="v">BSc + MSc</div><div class="l">Sharif · Western, Computer Science</div></li>
   </ul>
 
   <figure class="map" style="margin-left:0;margin-right:0">
     <div class="map-head">
       <h2>What I work on, end to end</h2>
-      <div class="legend"><span><i style="background:var(--teal-l);border:1px solid var(--teal)"></i>built or owned by me</span><span><i style="background:#f2efe8;border:1px solid #d8d3c8"></i>outside systems</span></div>
+      <p>Click a highlighted box to jump to its case study.</p>
     </div>
+    <div class="legend"><span><i style="background:var(--teal-l);border:1px solid var(--teal)"></i>Built or owned by me</span><span><i style="background:#f2efe8;border:1px solid #d8d3c8"></i>Outside systems</span></div>
     <div class="scroll">
     <svg viewBox="0 0 1000 300" role="img" aria-label="Diagram: supplier feeds flow into a master catalog, competitor menus into a market crawler, both land in the warehouse, which feeds the purchasing platform that orders for stores; decisions flow back to the warehouse.">
       <path class="flow" d="M220,46 L290,46"/>
@@ -180,27 +248,35 @@ footer{border-top:1px solid var(--rule);margin-top:70px;padding:22px 0 40px;font
       <g class="ext"><rect x="20" y="124" width="200" height="52" rx="10"/><text class="t" x="36" y="147">Store systems</text><text class="s" x="36" y="165">sales, inventory</text></g>
       <g class="ext"><rect x="20" y="228" width="200" height="52" rx="10"/><text class="t" x="36" y="251">Competitor menus</text><text class="s" x="36" y="269">public sites, APIs</text></g>
 
-      <a href="#catalog"><g class="own"><rect x="290" y="20" width="200" height="52" rx="10"/><text class="t" x="306" y="43">Master catalog</text><text class="s" x="306" y="61">rules + LLM + review</text></g></a>
-      <a href="#crawler"><g class="own"><rect x="290" y="228" width="200" height="52" rx="10"/><text class="t" x="306" y="251">Market crawler</text><text class="s" x="306" y="269">nightly, cost-aware</text></g></a>
+      <a href="#catalog" aria-label="Master catalog case study"><g class="own"><rect x="290" y="20" width="200" height="52" rx="10"/><text class="t" x="306" y="43">Master catalog ↓</text><text class="s" x="306" y="61">rules + LLM + review</text></g></a>
+      <a href="#crawler" aria-label="Market crawler case study"><g class="own"><rect x="290" y="228" width="200" height="52" rx="10"/><text class="t" x="306" y="251">Market crawler ↓</text><text class="s" x="306" y="269">nightly, cost-aware</text></g></a>
       <g class="own"><rect x="540" y="114" width="200" height="72" rx="10"/><text class="t" x="556" y="140">Warehouse</text><text class="s" x="556" y="158">Airflow → Redshift</text><text class="s" x="556" y="174">dbt marts, syncs</text></g>
-      <a href="#purchasing"><g class="own"><rect x="790" y="52" width="190" height="52" rx="10"/><text class="t" x="806" y="75">Purchasing platform</text><text class="s" x="806" y="93">orders, transfers, prices</text></g></a>
+      <a href="#purchasing" aria-label="Purchasing platform case study"><g class="own"><rect x="790" y="52" width="190" height="52" rx="10"/><text class="t" x="806" y="75">Purchasing platform ↓</text><text class="s" x="806" y="93">orders, transfers, prices</text></g></a>
       <g class="ext"><rect x="790" y="196" width="190" height="52" rx="10"/><text class="t" x="806" y="219">Stores</text><text class="s" x="806" y="237">what lands on shelves</text></g>
     </svg>
     </div>
+    <p class="swipe">Swipe sideways to see the whole map →</p>
   </figure>
 </section>
 
 <section id="work">
-  <div class="sec-head"><h2>Selected work</h2><p>Four systems, what I decided, and what changed because of it.</p></div>
+  <div class="sec-head"><h2>Selected work</h2><p>Four systems: the problem, what I decided, and what changed.</p></div>
+  <nav class="cindex" aria-label="Case studies">
+    <a href="#purchasing"><span class="n">01</span><span class="t">Purchasing platform</span></a>
+    <a href="#catalog"><span class="n">02</span><span class="t">Master product catalog</span></a>
+    <a href="#crawler"><span class="n">03</span><span class="t">Nightly market crawl</span></a>
+    <a href="#research"><span class="n">04</span><span class="t">Bug-inducing commit research</span></a>
+  </nav>
 
   <!-- 01 purchasing -->
   <article class="case" id="purchasing">
     <div>
-      <div class="num">01</div>
+      <div class="num">01 · Hifyre · 2026</div>
       <h3>A purchasing platform buyers actually trust</h3>
-      <p class="where">Hifyre · 2026 · Python, TypeScript, Postgres, Redshift</p>
+      <p class="where">Python · TypeScript · Postgres · Redshift</p>
       <p>Buyers order for every store, every week, across several provinces. Each province has different rules, deliveries and paperwork. The job is to suggest the right order and then make sure a person can <b>check it quickly before approving</b>.</p>
       <p>I built a large part of it: order generation, the review layer, store requests, transfers between stores, a daily retail price feed, price checks and partner billing.</p>
+      <div class="dec-h">Key decisions</div>
       <ul class="dec">
         <li><b>Warnings over blocks.</b> The system flags what looks wrong (over budget, already on order, below cost) and lets the buyer decide, rather than silently trimming.</li>
         <li><b>Track what's already in flight.</b> Confirmations, transfers and approved lines all count, so nothing gets ordered twice.</li>
@@ -208,8 +284,8 @@ footer{border-top:1px solid var(--rule);margin-top:70px;padding:22px 0 40px;font
       </ul>
       <div class="tags"><span>order engine</span><span>review UX</span><span>change-only history</span><span>Redshift syncs</span></div>
     </div>
-    <figure class="panel" style="margin:0">
-      <svg viewBox="0 0 480 360" role="img" aria-label="Diagram: warehouse signals feed the order engine, which feeds a review layer, a buyer approves, orders and transfers go out, and outcomes return to the warehouse.">
+    <figure class="panel">
+      <svg viewBox="0 0 480 360" role="img" aria-label="Diagram: warehouse signals feed the order engine, then a review layer, a buyer approves, orders and transfers go out, and outcomes return to the warehouse.">
         <path class="flow" d="M240,62 L240,90"/>
         <path class="flow" d="M240,132 L240,160"/>
         <path class="flow" d="M240,202 L240,230"/>
@@ -225,56 +301,69 @@ footer{border-top:1px solid var(--rule);margin-top:70px;padding:22px 0 40px;font
         <text class="s" x="372" y="176">warnings,</text><text class="s" x="372" y="190">must-buys, spend</text>
         <text class="s" x="372" y="316">tracked 28 days</text>
       </svg>
-      <figcaption>The order loop: every decision is written back so next week's order knows about it.</figcaption>
+      <figcaption>The order loop: every decision is written back, so next week's order knows about it.</figcaption>
     </figure>
   </article>
 
   <!-- 02 catalog -->
   <article class="case" id="catalog">
     <div>
-      <div class="num">02</div>
+      <div class="num">02 · Hifyre · 2026</div>
       <h3>One product catalog from many sources that disagree</h3>
-      <p class="where">Hifyre · 2026 · Airflow, Python, Redshift, LLMs</p>
+      <p class="where">Airflow · Python · Redshift · LLMs</p>
       <p>Every supplier and distributor describes the same product differently: names, sizes, units, categories. The catalog merges them into <b>one row per product</b> that the rest of the company builds on.</p>
+      <div class="dec-h">Key decisions</div>
       <ul class="dec">
-        <li><b>Rules first, LLM second, people last.</b> Deterministic rules handle what they can, an LLM classifies the rest, and anything uncertain goes to a human review queue whose decisions feed back in.</li>
+        <li><b>Rules first, LLM second, people last.</b> Deterministic rules handle what they can, an LLM classifies the rest, and anything still uncertain goes to a human review queue whose decisions feed back in.</li>
         <li><b>Shadow before primary.</b> New classifiers run alongside the old ones, with coverage and health reports, and are promoted behind a flag.</li>
         <li><b>Test the data, not only the code.</b> Every column has expected values that are checked on each run.</li>
       </ul>
-      <div class="outcome"><strong>22 min → &lt;1</strong><span>The slowest merge step, after rewriting it.</span></div>
+      <div class="outcome"><strong>22 min → &lt;1</strong><span>The slowest merge step, after I rewrote it.</span></div>
       <div class="tags"><span>entity resolution</span><span>LLM classification</span><span>human review</span><span>data tests</span></div>
     </div>
-    <figure class="panel" style="margin:0">
-      <svg viewBox="0 0 480 360" role="img" aria-label="Diagram: six source feeds merge by priority into one catalog. Rules classify first, an LLM handles the rest, and a human review queue handles uncertain cases. Below, a bar shows the merge step going from 22 minutes to under one minute.">
+    <figure class="panel">
+      <svg viewBox="0 0 480 380" role="img" aria-label="Diagram: source feeds merge by priority. Rules settle most products, the LLM settles the rest, and a person decides the uncertain ones; review decisions feed back to the rules. Below, a bar chart shows the slowest merge step going from 22 minutes to under one minute.">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#1f6f68"/></marker></defs>
+        <text class="s" x="20" y="14">sources</text>
         <g class="ext">
-          <rect x="20" y="20" width="96" height="24" rx="6"/><rect x="20" y="52" width="96" height="24" rx="6"/><rect x="20" y="84" width="96" height="24" rx="6"/>
-          <rect x="20" y="116" width="96" height="24" rx="6"/><rect x="20" y="148" width="96" height="24" rx="6"/><rect x="20" y="180" width="96" height="24" rx="6"/>
+          <rect x="20" y="24" width="92" height="26" rx="6"/><rect x="20" y="58" width="92" height="26" rx="6"/><rect x="20" y="92" width="92" height="26" rx="6"/>
+          <rect x="20" y="126" width="92" height="26" rx="6"/><rect x="20" y="160" width="92" height="26" rx="6"/>
         </g>
-        <text class="s" x="32" y="36">feed A</text><text class="s" x="32" y="68">feed B</text><text class="s" x="32" y="100">feed C</text><text class="s" x="32" y="132">feed D</text><text class="s" x="32" y="164">feed E</text><text class="s" x="32" y="196">feed …</text>
-        <path class="flow" d="M116,32 C150,32 140,112 170,112"/><path class="flow" d="M116,64 C150,64 140,112 170,112"/><path class="flow" d="M116,96 L170,112"/>
-        <path class="flow" d="M116,128 L170,112"/><path class="flow" d="M116,160 C150,160 140,112 170,112"/><path class="flow" d="M116,192 C150,192 140,112 170,112"/>
-        <g class="own"><rect x="170" y="86" width="104" height="52" rx="9"/><text class="t" x="184" y="108">Merge</text><text class="s" x="184" y="126">by priority</text></g>
-        <path class="flow" d="M274,112 L300,112"/>
-        <g class="own"><rect x="300" y="40" width="160" height="40" rx="8"/><text class="t" x="314" y="65">Rules</text></g>
-        <g class="own"><rect x="318" y="92" width="124" height="40" rx="8"/><text class="t" x="332" y="117">LLM</text></g>
-        <g><rect x="336" y="144" width="88" height="40" rx="8" fill="var(--orange-l)" stroke="var(--orange)"/><text class="t" x="350" y="169" style="fill:#9a4418">Review</text></g>
-        <text class="s" x="300" y="208">most → fewer → fewest</text>
-        <line x1="20" y1="244" x2="460" y2="244" stroke="var(--rule)"/>
-        <text class="s" x="20" y="272">slowest merge step</text>
-        <rect x="20" y="284" width="440" height="18" rx="4" fill="#e8e3d8"/><text class="s" x="26" y="297" style="fill:var(--soft)">before · 22 min</text>
-        <rect x="20" y="312" width="20" height="18" rx="4" fill="var(--teal)"/><text class="s" x="48" y="325" style="fill:var(--teal)">after · under 1 min</text>
+        <text class="s" x="32" y="41">feed A</text><text class="s" x="32" y="75">feed B</text><text class="s" x="32" y="109">feed C</text><text class="s" x="32" y="143">feed D</text><text class="s" x="32" y="177">feed …</text>
+        <path class="flow" d="M112,37 C135,37 130,105 150,105"/><path class="flow" d="M112,71 C135,71 130,105 150,105"/><path class="flow" d="M112,105 L150,105"/>
+        <path class="flow" d="M112,139 C135,139 130,105 150,105"/><path class="flow" d="M112,173 C135,173 130,105 150,105"/>
+        <g class="own"><rect x="150" y="79" width="96" height="52" rx="9"/><text class="t" x="164" y="101">Merge</text><text class="s" x="164" y="119">by priority</text></g>
+        <path d="M246,105 C262,105 262,44 280,44" fill="none" stroke="#1f6f68" stroke-width="1.6" marker-end="url(#arr)"/>
+        <g class="own"><rect x="282" y="24" width="178" height="40" rx="8"/><text class="t" x="296" y="49">Rules</text><text class="s" x="446" y="48" text-anchor="end">settle most</text></g>
+        <path d="M320,64 L320,90" fill="none" stroke="#1f6f68" stroke-width="1.6" marker-end="url(#arr)"/><text class="s" x="330" y="82">unsure</text>
+        <g class="own"><rect x="282" y="92" width="178" height="40" rx="8"/><text class="t" x="296" y="117">LLM</text><text class="s" x="446" y="116" text-anchor="end">settles the rest</text></g>
+        <path d="M320,132 L320,158" fill="none" stroke="#1f6f68" stroke-width="1.6" marker-end="url(#arr)"/><text class="s" x="330" y="150">still unsure</text>
+        <g><rect x="282" y="160" width="178" height="40" rx="8" fill="var(--orange-l)" stroke="var(--orange)"/><text class="t" x="296" y="185" style="fill:#9a4418">Review</text><text class="s" x="446" y="184" text-anchor="end" style="fill:#9a4418">by a person</text></g>
+        <path class="flow back" d="M460,186 C484,186 484,38 460,38"/>
+        <text class="s" x="460" y="218" text-anchor="end" style="fill:var(--orange)">answers feed back into rules ↺</text>
+
+        <line x1="20" y1="234" x2="460" y2="234" stroke="#e3dfd6"/>
+        <text class="t" x="20" y="266" style="font-size:14px">Slowest merge step</text>
+        <text class="s" x="20" y="298">before</text>
+        <rect x="78" y="286" width="300" height="18" rx="4" fill="#d8d3c8"/>
+        <text class="s" x="388" y="299" style="fill:var(--soft)">22 min</text>
+        <text class="s" x="20" y="334">after</text>
+        <rect x="78" y="322" width="13" height="18" rx="4" fill="var(--teal)"/>
+        <text class="s" x="101" y="335" style="fill:var(--teal)">under 1 min</text>
+        <text class="s" x="78" y="366">bars drawn to scale</text>
       </svg>
-      <figcaption>Most products are settled by rules. People only see the hard cases.</figcaption>
+      <figcaption>Each stage only sees what the one before couldn't settle. People get the hard cases, and their answers improve the rules.</figcaption>
     </figure>
   </article>
 
   <!-- 03 crawler -->
   <article class="case" id="crawler">
     <div>
-      <div class="num">03</div>
+      <div class="num">03 · Hifyre · 2026</div>
       <h3>A nightly market crawl that tells you when it's lying</h3>
-      <p class="where">Hifyre · 2026 · Scrapy, Playwright, S3, Redshift</p>
+      <p class="where">Scrapy · Playwright · S3 · Redshift</p>
       <p>Every night the crawler collects prices and products from competitor sites. Sites change, add bot protection and go quiet. The real danger is <b>a crawl that "succeeds" with empty data</b>.</p>
+      <div class="dec-h">Key decisions</div>
       <ul class="dec">
         <li><b>APIs over browsers.</b> When sites started blocking page rendering, I moved them to their own JSON endpoints. That's faster and cheaper, and it breaks less.</li>
         <li><b>Every batch reports itself.</b> Each one emits structured events with proxy cost, null rates for key fields, and failures, so a silent drop shows up the next morning.</li>
@@ -282,7 +371,7 @@ footer{border-top:1px solid var(--rule);margin-top:70px;padding:22px 0 40px;font
       </ul>
       <div class="tags"><span>web data</span><span>observability</span><span>cost control</span><span>golden tests</span></div>
     </div>
-    <figure class="panel" style="margin:0">
+    <figure class="panel">
       <svg viewBox="0 0 480 340" role="img" aria-label="Diagram: job specs start a locked run that fetches sites through JSON APIs where possible and a browser otherwise. Each batch emits events with cost, null rates and failures, which land in S3 and the warehouse and appear in an ops console.">
         <g class="own"><rect x="150" y="16" width="180" height="40" rx="8"/><text class="t" x="166" y="41">Job specs + run lock</text></g>
         <path class="flow" d="M200,56 C200,76 120,76 120,96"/><path class="flow" d="M280,56 C280,76 360,76 360,96"/>
@@ -301,27 +390,28 @@ footer{border-top:1px solid var(--rule);margin-top:70px;padding:22px 0 40px;font
   <!-- 04 research -->
   <article class="case" id="research">
     <div>
-      <div class="num">04</div>
+      <div class="num">04 · Western University · 2022 to 2025</div>
       <h3>Warning developers before a commit introduces a bug</h3>
-      <p class="where">Western University · IEEE COMPSAC 2025 · with Kostas Kontogiannis</p>
+      <p class="where">IEEE COMPSAC 2025 · with Kostas Kontogiannis</p>
       <p>My MSc research. Each commit is described by a vector of quality and technical-debt metrics, so a codebase's history becomes <b>a path through states</b>. Some transitions lead to bug-inducing commits far more often than others. Spotting them at commit time gives teams an early warning.</p>
+      <div class="dec-h">Key ideas</div>
       <ul class="dec">
         <li><b>Model transitions, not snapshots.</b> How the metrics change matters more than where they are.</li>
         <li><b>Built for real time.</b> It runs as code is committed, in line with shift-left practice.</li>
       </ul>
       <div class="outcome"><strong>+12%</strong><span>accuracy over prior approaches (thesis results).</span></div>
-      <p style="margin-top:18px"><a class="more" href="https://ieeexplore.ieee.org/abstract/document/11126448">Read the paper</a> &nbsp; <a class="more" href="https://www.proquest.com/openview/2e60d73adb0208a0578061d95e9dbe23/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">Read the thesis</a></p>
+      <div class="links-row"><a href="https://ieeexplore.ieee.org/abstract/document/11126448">Read the paper ↗</a><a href="https://www.proquest.com/openview/2e60d73adb0208a0578061d95e9dbe23/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">Read the thesis ↗</a></div>
     </div>
-    <figure class="panel" style="margin:0">
+    <figure class="panel">
       <svg viewBox="0 0 480 300" role="img" aria-label="Diagram: commit states connected by transitions; one highlighted path leads to a bug-inducing commit.">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#b9b3a6"/></marker>
         <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#e07a3f"/></marker></defs>
         <g stroke="#b9b3a6" stroke-width="1.5" fill="none" marker-end="url(#ah)">
-          <path d="M84,150 L150,84"/><path d="M84,150 L150,216"/><path d="M190,84 L262,84"/><path d="M190,216 L262,216"/>
-          <path d="M176,100 L270,200"/><path d="M300,84 L376,140"/><path d="M300,216 L380,236"/>
+          <path d="M84,150 L150,216"/><path d="M190,216 L262,216"/>
+          <path d="M176,100 L270,200"/><path d="M300,216 L380,236"/>
         </g>
         <g stroke="#e07a3f" stroke-width="2.4" fill="none" marker-end="url(#aho)">
-          <path d="M84,150 L150,84" /><path d="M190,84 L262,84"/><path d="M300,84 L376,140"/>
+          <path d="M84,150 L150,84"/><path d="M190,84 L262,84"/><path d="M300,84 L376,140"/>
         </g>
         <g font-family="JetBrains Mono" font-size="12" text-anchor="middle">
           <circle cx="66" cy="150" r="20" fill="var(--teal-l)" stroke="var(--teal)"/><text x="66" y="154" fill="#123f3b">c₀</text>
@@ -339,22 +429,62 @@ footer{border-top:1px solid var(--rule);margin-top:70px;padding:22px 0 40px;font
   </article>
 </section>
 
-<section id="path">
-  <div class="sec-head"><h2>Path</h2><p>From BI in Tehran to research in Ontario to production data systems.</p></div>
+<section id="education">
+  <div class="sec-head"><h2>Education</h2><p>Two research-heavy degrees, one in Tehran and one in Ontario.</p></div>
+  <div class="edu">
+    <div class="school">
+      <div class="yr">2017 to 2022 · Tehran</div>
+      <h3>Sharif University of Technology</h3>
+      <p class="deg">BSc, Computer Engineering</p>
+      <div class="badge"><strong>55th</strong><span>of ~140,000 in Iran's national entrance exam (top 0.04%)</span></div>
+      <ul>
+        <li>Iran's top school for computer engineering.</li>
+        <li><b>Teaching assistant</b> for several courses from 2019 to 2022.</li>
+        <li>Research with <b>three professors</b>, including an ML defect-prediction model that reached <b>86.1%</b> accuracy on PROMISE.</li>
+        <li>Worked alongside my degree as a BI developer (and the youngest team lead in my department), then as a quant developer.</li>
+      </ul>
+    </div>
+    <div class="school">
+      <div class="yr">2022 to 2024 · London, Ontario</div>
+      <h3>Western University</h3>
+      <p class="deg">MSc, Computer Science</p>
+      <div class="badge"><strong>IEEE</strong><span>COMPSAC 2025 paper from my thesis</span></div>
+      <ul>
+        <li>Thesis on <b>predicting bug-inducing commits</b> from quality metrics, supervised by Kostas Kontogiannis.</li>
+        <li><b>+12%</b> accuracy over prior approaches.</li>
+        <li><b>Teaching assistant</b> for computer science courses.</li>
+        <li>In parallel, ML work for a <b>Caltech</b> medical research project (89% anomaly-detection precision, co-authored paper).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-head"><h2>Experience</h2><p>From BI in Tehran to research in Ontario to production data systems.</p></div>
   <ol class="path">
-    <li><span class="y">2026 to now</span><span class="r"><b>Data Engineer</b> <span>· Hifyre, Toronto</span></span><span class="k">catalog, crawlers, purchasing</span></li>
+    <li><span class="y">2026 to now</span><span class="r"><b>Data Engineer</b> <span>· Hifyre, Toronto</span></span><span class="k">catalog, crawlers, purchasing platform</span></li>
     <li><span class="y">2024 to 2025</span><span class="r"><b>Database Engineer</b> <span>· University of York History Society</span></span><span class="k">2M+ historical ship records into a research database</span></li>
-    <li><span class="y">2023 to 2024</span><span class="r"><b>AI Specialist</b> <span>· Caltech medical research</span></span><span class="k">anomaly detection, 89% precision, co-authored paper</span></li>
-    <li><span class="y">2022 to 2024</span><span class="r"><b>MSc Research Assistant &amp; TA</b> <span>· Western University</span></span><span class="k">bug-inducing commit prediction</span></li>
+    <li><span class="y">2023 to 2024</span><span class="r"><b>AI Specialist</b> <span>· Caltech medical research</span></span><span class="k">anomaly detection, 89% precision</span></li>
+    <li><span class="y">2022 to 2024</span><span class="r"><b>Research Assistant &amp; TA</b> <span>· Western University</span></span><span class="k">bug-inducing commit prediction</span></li>
     <li><span class="y">2021 to 2022</span><span class="r"><b>ML Researcher</b> <span>· Sharif University of Technology</span></span><span class="k">defect prediction, 86.1% on PROMISE</span></li>
     <li><span class="y">2021</span><span class="r"><b>Quantitative Developer</b> <span>· BourseCodal</span></span><span class="k">market data ETL, live dashboards</span></li>
+    <li><span class="y">2019 to 2022</span><span class="r"><b>Teaching Assistant</b> <span>· Sharif University of Technology</span></span><span class="k">several CS courses</span></li>
     <li><span class="y">2019</span><span class="r"><b>BI Developer → Team Lead</b> <span>· ParsPooyesh</span></span><span class="k">fraud detection, recommender, +7% retention</span></li>
-    <li><span class="y">2017 to 2022</span><span class="r"><b>BSc Computer Engineering</b> <span>· Sharif University of Technology</span></span><span class="k">admitted 55th of ~140,000 nationally</span></li>
   </ol>
 </section>
 
+<section id="stack">
+  <div class="sec-head"><h2>Toolbox</h2><p>What I reach for day to day, and what I've shipped with before.</p></div>
+  <div class="stack">
+    <div><h3>Languages</h3><p><b>Python</b>, <b>SQL</b> (PL/pgSQL, PL/SQL), <b>TypeScript</b>, Go, Java, R, Bash</p></div>
+    <div><h3>Data platform</h3><p><b>Airflow</b>, <b>Redshift</b>, <b>dbt</b>, Postgres, Oracle, Snowflake, MongoDB, S3, Looker</p></div>
+    <div><h3>Web data &amp; services</h3><p><b>Scrapy</b>, <b>Playwright</b>, FastAPI, Django, Docker</p></div>
+    <div><h3>ML &amp; AI</h3><p><b>LLMs in pipelines</b>, pandas, scikit-learn, PyTorch, Prophet, anomaly detection</p></div>
+  </div>
+</section>
+
 <section id="side">
-  <div class="sec-head"><h2>On the side</h2><p>Things I build to learn. Mostly finance and LLMs.</p></div>
+  <div class="sec-head"><h2>On the side</h2><p>Things I build to learn, mostly finance and LLMs.</p></div>
   <div class="side">
     <a href="https://github.com/sinatav/market-news-llm"><div class="n">market-news-llm</div><p>Reads market news, asks an LLM what it means for a ticker, serves it over FastAPI.</p></a>
     <a href="https://github.com/sinatav/option_pricing_models"><div class="n">option_pricing_models</div><p>Ten ways to price an option, from Black-Scholes to Heston and FFT, compared side by side.</p></a>
@@ -380,15 +510,30 @@ footer{border-top:1px solid var(--rule);margin-top:70px;padding:22px 0 40px;font
 
 <section class="contact" id="contact">
   <h2>Say <em>hello</em>.</h2>
+  <p class="lead">Happy to talk about data platforms, LLMs in production pipelines, or roles where I can own a system end to end. Email is the fastest way to reach me.</p>
   <div class="clist">
     <a href="mailto:stavakkoli1999@gmail.com"><div class="l">Email</div><div class="v">stavakkoli1999@gmail.com</div></a>
     <a href="mailto:sina@hifyre.com"><div class="l">Work email</div><div class="v">sina@hifyre.com</div></a>
     <a href="tel:+15488813684"><div class="l">Phone</div><div class="v">+1 (548) 881-3684</div></a>
   </div>
-  <div class="clinks"><a href="https://www.linkedin.com/in/sinatav/">LinkedIn</a><a href="https://github.com/sinatav">GitHub</a><a href="https://ieeexplore.ieee.org/abstract/document/11126448">IEEE paper</a></div>
+  <div class="clinks">
+    <a class="btn light" href="https://www.linkedin.com/in/sinatav/">LinkedIn</a>
+    <a class="btn light" href="https://github.com/sinatav">GitHub</a>
+    <a class="btn light" href="https://ieeexplore.ieee.org/abstract/document/11126448">IEEE paper</a>
+  </div>
 </section>
 
 </main>
-<footer><div class="wrap">Sina (Alireza) Tavakkoli · Toronto, Ontario</div></footer>
+<footer><div class="wrap"><span>Sina (Alireza) Tavakkoli · Data Engineer · Toronto, Ontario</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+// highlight the current section in the header
+const links=[...document.querySelectorAll('header nav a[href^="#"]')];
+const map=Object.fromEntries(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));map[e.target.id]?.classList.add('on');}
+}),{rootMargin:'-45% 0px -50% 0px'});
+['work','education','experience','about','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el);});
+</script>
 </body>
 </html>
