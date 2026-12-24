@@ -141,6 +141,15 @@ section{padding:100px 0 0}
 .badge strong{font-family:var(--display);font-weight:750;font-size:24px;color:#9a4418;letter-spacing:-.02em}
 .badge span{font-size:14px;color:#7a4a2c}
 
+.honors-h{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;margin:34px 0 10px}
+.honors{list-style:none;margin:0;padding:0}
+.honors li{display:grid;grid-template-columns:70px 90px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.honors .hy{font-family:var(--mono);font-size:13px;color:var(--faint)}
+.honors .hm{font-family:var(--display);font-weight:750;font-size:20px;color:#9a4418;letter-spacing:-.02em}
+.honors .ht{color:var(--soft)}
+.honors .ht b{color:var(--ink);font-weight:500}
+@media(max-width:600px){.honors li{grid-template-columns:56px 1fr}.honors .ht{grid-column:1/-1}}
+
 /* experience */
 .path{list-style:none;margin:0;padding:0}
 .path li{display:grid;grid-template-columns:130px 1fr auto;gap:24px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
@@ -435,7 +444,6 @@ footer a{color:var(--soft)}
       <div class="yr">2017 to 2022 · Tehran</div>
       <h3>Sharif University of Technology</h3>
       <p class="deg">BSc, Computer Engineering</p>
-      <div class="badge"><strong>55th</strong><span>of ~140,000 in Iran's national entrance exam (top 0.04%)</span></div>
       <ul>
         <li>Iran's top school for computer engineering.</li>
         <li><b>Teaching assistant</b> for several courses from 2019 to 2022.</li>
@@ -456,6 +464,11 @@ footer a{color:var(--soft)}
       </ul>
     </div>
   </div>
+  <h3 class="honors-h">Honors</h3>
+  <ul class="honors">
+    <li><span class="hy">2017</span><span class="hm">55th</span><span class="ht"><b>National University Entrance Exam, Iran.</b> Ranked 55th of about 140,000 (top 0.04%), which earned my place in Computer Engineering at Sharif.</span></li>
+    <li><span class="hy">2016</span><span class="hm">Bronze</span><span class="ht"><b>Iranian National Olympiad in Informatics.</b> Bronze medal in the 26th national computer olympiad (algorithms and competitive programming).</span></li>
+  </ul>
 </section>
 
 <section id="experience">
