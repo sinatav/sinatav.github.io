@@ -121,8 +121,10 @@ section{padding:100px 0 0}
 .outcome strong{font-family:var(--display);font-weight:750;font-size:26px;line-height:1;color:#9a4418;white-space:nowrap;letter-spacing:-.02em}
 .outcomes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#f0d9c8;border-radius:12px;overflow:hidden}
 .outcomes div{background:var(--orange-l);padding:13px 16px;font-size:14.5px;color:var(--soft);line-height:1.35}
+.outcomes.wide{grid-template-columns:repeat(4,1fr);margin:22px 0 8px}
+@media(max-width:860px){.outcomes.wide{grid-template-columns:1fr 1fr}}
 .outcomes strong{display:block;font-family:var(--display);font-weight:750;font-size:21px;line-height:1.15;color:#9a4418;letter-spacing:-.02em;margin-bottom:3px}
-@media(max-width:420px){.outcomes{grid-template-columns:1fr}}
+@media(max-width:420px){.outcomes,.outcomes.wide{grid-template-columns:1fr}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tags span{font-family:var(--mono);font-size:12px;color:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:2px 8px;background:var(--card)}
 .panel{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;background-image:radial-gradient(#e6e1d6 1px,transparent 1px);background-size:18px 18px;position:sticky;top:86px}
@@ -279,16 +281,21 @@ footer a{color:var(--soft)}
 <section id="work">
   <div class="sec-head"><h2>Selected work</h2><p>Four systems: the problem, what I decided, and what changed.</p></div>
   <nav class="cindex" aria-label="Case studies">
-    <a href="#purchasing"><span class="n">01</span><span class="t">Purchasing platform</span></a>
-    <a href="#catalog"><span class="n">02</span><span class="t">Master product catalog</span></a>
-    <a href="#crawler"><span class="n">03</span><span class="t">Nightly market crawl</span></a>
-    <a href="#research"><span class="n">04</span><span class="t">Bug-inducing commit research</span></a>
+    <a href="#purchasing"><span class="t">Purchasing platform</span></a>
+    <a href="#catalog"><span class="t">Master product catalog</span></a>
+    <a href="#crawler"><span class="t">Nightly market crawl</span></a>
+    <a href="#research"><span class="t">Bug-inducing commit research</span></a>
   </nav>
+  <div class="outcomes wide" aria-label="2026 in numbers">
+    <div><strong>426</strong>tickets shipped and closed in 2026</div>
+    <div><strong>34</strong>production Airflow pipelines I authored</div>
+    <div><strong>On schedule</strong>the move of every warehouse pipeline to Airflow, done in March</div>
+    <div><strong>38 pages</strong>of system handbook I wrote for the team</div>
+  </div>
 
   <!-- 01 purchasing -->
   <article class="case" id="purchasing">
     <div>
-      <div class="num">01 · Hifyre · 2026</div>
       <h3>A purchasing platform buyers actually trust</h3>
       <p class="where">Python · TypeScript · Postgres · Redshift</p>
       <p>Buyers order for every store, every week, across several provinces. Each province has different rules, deliveries and paperwork. The job is to suggest the right order and then make sure a person can <b>check it quickly before approving</b>.</p>
@@ -299,6 +306,12 @@ footer a{color:var(--soft)}
         <li><b>Track what's already in flight.</b> Confirmations, transfers and approved lines all count, so nothing gets ordered twice.</li>
         <li><b>Close the loop.</b> Transfers are followed for four weeks after landing, and store requests learn which asks are worth repeating.</li>
       </ul>
+      <div class="outcomes">
+        <div><strong>$50M</strong>in orders built on the platform so far</div>
+        <div><strong>4 provinces</strong>live within the first year</div>
+        <div><strong>$3.9M</strong>of stock moved between stores instead of bought new</div>
+        <div><strong>1,370+</strong>automated tests behind the backend</div>
+      </div>
       <div class="tags"><span>order engine</span><span>review UX</span><span>change-only history</span><span>Redshift syncs</span></div>
     </div>
     <figure class="panel">
@@ -325,7 +338,6 @@ footer a{color:var(--soft)}
   <!-- 02 catalog -->
   <article class="case" id="catalog">
     <div>
-      <div class="num">02 · Hifyre · 2026</div>
       <h3>One product catalog from many sources that disagree</h3>
       <p class="where">Airflow · Python · Redshift · LLMs</p>
       <p>Every supplier and distributor describes the same product differently: names, sizes, units, categories. The catalog merges them into <b>one row per product</b> that the rest of the company builds on.</p>
@@ -335,7 +347,12 @@ footer a{color:var(--soft)}
         <li><b>Shadow before primary.</b> New classifiers run alongside the old ones, with coverage and health reports, and are promoted behind a flag.</li>
         <li><b>Test the data, not only the code.</b> Every column has expected values that are checked on each run.</li>
       </ul>
-      <div class="outcome"><strong>22 min → &lt;1</strong><span>The slowest merge step, after I rewrote it.</span></div>
+      <div class="outcomes">
+        <div><strong>11 → 1</strong>sources merged into one row per product</div>
+        <div><strong>22 min → &lt;1</strong>the slowest merge step, after I rewrote it</div>
+        <div><strong>640+</strong>automated tests on the catalog pipeline</div>
+        <div><strong>3 stages</strong>rules, LLM, then human review</div>
+      </div>
       <div class="tags"><span>entity resolution</span><span>LLM classification</span><span>human review</span><span>data tests</span></div>
     </div>
     <figure class="panel">
@@ -376,7 +393,6 @@ footer a{color:var(--soft)}
   <!-- 03 crawler -->
   <article class="case" id="crawler">
     <div>
-      <div class="num">03 · Hifyre · 2026</div>
       <h3>A nightly market crawl that tells you when it's lying</h3>
       <p class="where">Scrapy · Playwright · S3 · Redshift</p>
       <p>Every night the crawler refreshes public market data: products and prices across thousands of stores. Sources change format and go quiet without warning. The real danger is <b>a crawl that "succeeds" with empty data</b>.</p>
@@ -415,7 +431,6 @@ footer a{color:var(--soft)}
   <!-- 04 research -->
   <article class="case" id="research">
     <div>
-      <div class="num">04 · Western University · 2022 to 2025</div>
       <h3>Warning developers before a commit introduces a bug</h3>
       <p class="where">IEEE COMPSAC 2025 · with Kostas Kontogiannis</p>
       <p>My MSc research. Each commit is described by a vector of quality and technical-debt metrics, so a codebase's history becomes <b>a path through states</b>. Some transitions lead to bug-inducing commits far more often than others. Spotting them at commit time gives teams an early warning.</p>
