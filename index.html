@@ -271,48 +271,6 @@ footer a{color:var(--soft)}
 
 <section id="work">
   <div class="sec-head"><h2>Selected work</h2></div>
-  <!-- 01 purchasing -->
-  <article class="case" id="purchasing">
-    <div>
-      <h3>A purchasing platform buyers actually trust</h3>
-      <p class="where">Python · TypeScript · Postgres · Redshift</p>
-      <p>Buyers order for every store, every week, across several provinces. Each province has different rules, deliveries and paperwork. The job is to suggest the right order and then make sure a person can <b>check it quickly before approving</b>.</p>
-      <p>I built a large part of it: order generation, the review layer, store requests, transfers between stores, a daily retail price feed, price checks and partner billing.</p>
-      <div class="dec-h">Key decisions</div>
-      <ul class="dec">
-        <li><b>Warnings over blocks.</b> The system flags what looks wrong (over budget, already on order, below cost) and lets the buyer decide, rather than silently trimming.</li>
-        <li><b>Track what's already in flight.</b> Confirmations, transfers and approved lines all count, so nothing gets ordered twice.</li>
-        <li><b>Close the loop.</b> Transfers are followed for four weeks after landing, and store requests learn which asks are worth repeating.</li>
-      </ul>
-      <div class="outcomes">
-        <div><strong>$50.98M</strong>in approved orders in the first 9 months after launch</div>
-        <div><strong>4 provinces</strong>live within the first year</div>
-        <div><strong>$3.9M</strong>of stock moved between stores instead of bought new</div>
-        <div><strong>1,370+</strong>automated tests behind the backend</div>
-      </div>
-      <div class="tags"><span>order engine</span><span>review UX</span><span>change-only history</span><span>Redshift syncs</span></div>
-    </div>
-    <figure class="panel">
-      <svg viewBox="0 0 480 360" role="img" aria-label="Diagram: warehouse signals feed the order engine, then a review layer, a buyer approves, orders and transfers go out, and outcomes return to the warehouse.">
-        <path class="flow" d="M240,62 L240,90"/>
-        <path class="flow" d="M240,132 L240,160"/>
-        <path class="flow" d="M240,202 L240,230"/>
-        <path class="flow" d="M240,272 L240,300"/>
-        <path class="flow back" d="M120,321 C60,321 60,41 120,41"/>
-        <text class="s" x="22" y="186" style="fill:var(--orange)" transform="rotate(-90 22 186)">outcomes return</text>
-        <g class="ext"><rect x="120" y="20" width="240" height="42" rx="9"/><text class="t" x="138" y="46">Warehouse signals</text></g>
-        <g class="own"><rect x="120" y="90" width="240" height="42" rx="9"/><text class="t" x="138" y="116">Order engine</text></g>
-        <g class="own"><rect x="120" y="160" width="240" height="42" rx="9"/><text class="t" x="138" y="186">Review layer</text></g>
-        <g class="ext"><rect x="120" y="230" width="240" height="42" rx="9"/><text class="t" x="138" y="256">Buyer approves</text></g>
-        <g class="own"><rect x="120" y="300" width="240" height="42" rx="9"/><text class="t" x="138" y="326">Orders · transfers · prices</text></g>
-        <text class="s" x="372" y="106">sales, stock,</text><text class="s" x="372" y="120">on order</text>
-        <text class="s" x="372" y="176">warnings,</text><text class="s" x="372" y="190">must-buys, spend</text>
-        <text class="s" x="372" y="316">tracked 28 days</text>
-      </svg>
-      <figcaption>The order loop: every decision is written back, so next week's order knows about it.</figcaption>
-    </figure>
-  </article>
-
   <!-- 02 catalog -->
   <article class="case" id="catalog">
     <div>
@@ -448,6 +406,48 @@ footer a{color:var(--soft)}
         <text class="s" x="40" y="286">each state = quality + tech-debt metrics at one commit</text>
       </svg>
       <figcaption>Some paths through commit states lead to bugs far more often than others.</figcaption>
+    </figure>
+  </article>
+
+  <!-- 01 purchasing -->
+  <article class="case" id="purchasing">
+    <div>
+      <h3>A purchasing platform buyers actually trust</h3>
+      <p class="where">Python · TypeScript · Postgres · Redshift</p>
+      <p>Buyers order for every store, every week, across several provinces. Each province has different rules, deliveries and paperwork. The job is to suggest the right order and then make sure a person can <b>check it quickly before approving</b>.</p>
+      <p>I built a large part of it: order generation, the review layer, store requests, transfers between stores, a daily retail price feed, price checks and partner billing.</p>
+      <div class="dec-h">Key decisions</div>
+      <ul class="dec">
+        <li><b>Warnings over blocks.</b> The system flags what looks wrong (over budget, already on order, below cost) and lets the buyer decide, rather than silently trimming.</li>
+        <li><b>Track what's already in flight.</b> Confirmations, transfers and approved lines all count, so nothing gets ordered twice.</li>
+        <li><b>Close the loop.</b> Transfers are followed for four weeks after landing, and store requests learn which asks are worth repeating.</li>
+      </ul>
+      <div class="outcomes">
+        <div><strong>$50.98M</strong>in approved orders in the first 9 months after launch</div>
+        <div><strong>4 provinces</strong>live within the first year</div>
+        <div><strong>$3.9M</strong>of stock moved between stores instead of bought new</div>
+        <div><strong>1,370+</strong>automated tests behind the backend</div>
+      </div>
+      <div class="tags"><span>order engine</span><span>review UX</span><span>change-only history</span><span>Redshift syncs</span></div>
+    </div>
+    <figure class="panel">
+      <svg viewBox="0 0 480 360" role="img" aria-label="Diagram: warehouse signals feed the order engine, then a review layer, a buyer approves, orders and transfers go out, and outcomes return to the warehouse.">
+        <path class="flow" d="M240,62 L240,90"/>
+        <path class="flow" d="M240,132 L240,160"/>
+        <path class="flow" d="M240,202 L240,230"/>
+        <path class="flow" d="M240,272 L240,300"/>
+        <path class="flow back" d="M120,321 C60,321 60,41 120,41"/>
+        <text class="s" x="22" y="186" style="fill:var(--orange)" transform="rotate(-90 22 186)">outcomes return</text>
+        <g class="ext"><rect x="120" y="20" width="240" height="42" rx="9"/><text class="t" x="138" y="46">Warehouse signals</text></g>
+        <g class="own"><rect x="120" y="90" width="240" height="42" rx="9"/><text class="t" x="138" y="116">Order engine</text></g>
+        <g class="own"><rect x="120" y="160" width="240" height="42" rx="9"/><text class="t" x="138" y="186">Review layer</text></g>
+        <g class="ext"><rect x="120" y="230" width="240" height="42" rx="9"/><text class="t" x="138" y="256">Buyer approves</text></g>
+        <g class="own"><rect x="120" y="300" width="240" height="42" rx="9"/><text class="t" x="138" y="326">Orders · transfers · prices</text></g>
+        <text class="s" x="372" y="106">sales, stock,</text><text class="s" x="372" y="120">on order</text>
+        <text class="s" x="372" y="176">warnings,</text><text class="s" x="372" y="190">must-buys, spend</text>
+        <text class="s" x="372" y="316">tracked 28 days</text>
+      </svg>
+      <figcaption>The order loop: every decision is written back, so next week's order knows about it.</figcaption>
     </figure>
   </article>
 </section>
