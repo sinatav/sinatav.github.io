@@ -94,13 +94,6 @@ section{padding:100px 0 0}
 .sec-head p{margin:0;color:var(--faint);font-size:14.5px;max-width:44ch;text-align:right}
 @media(max-width:700px){.sec-head{display:block}.sec-head p{text-align:left;margin-top:8px}}
 
-/* case index */
-.cindex{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
-@media(max-width:860px){.cindex{grid-template-columns:1fr 1fr}}
-.cindex a{text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;transition:border-color .2s}
-.cindex a:hover{border-color:var(--teal)}
-.cindex .n{font-family:var(--mono);font-size:12px;color:var(--faint)}
-.cindex .t{display:block;font-weight:500;font-size:15px;line-height:1.35;margin-top:2px}
 
 /* case studies */
 .case{display:grid;grid-template-columns:5fr 6fr;gap:56px;padding:56px 0;border-bottom:1px solid var(--rule);align-items:start}
@@ -121,10 +114,8 @@ section{padding:100px 0 0}
 .outcome strong{font-family:var(--display);font-weight:750;font-size:26px;line-height:1;color:#9a4418;white-space:nowrap;letter-spacing:-.02em}
 .outcomes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#f0d9c8;border-radius:12px;overflow:hidden}
 .outcomes div{background:var(--orange-l);padding:13px 16px;font-size:14.5px;color:var(--soft);line-height:1.35}
-.outcomes.wide{grid-template-columns:repeat(4,1fr);margin:22px 0 8px}
-@media(max-width:860px){.outcomes.wide{grid-template-columns:1fr 1fr}}
 .outcomes strong{display:block;font-family:var(--display);font-weight:750;font-size:21px;line-height:1.15;color:#9a4418;letter-spacing:-.02em;margin-bottom:3px}
-@media(max-width:420px){.outcomes,.outcomes.wide{grid-template-columns:1fr}}
+@media(max-width:420px){.outcomes{grid-template-columns:1fr}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tags span{font-family:var(--mono);font-size:12px;color:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:2px 8px;background:var(--card)}
 .panel{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;background-image:radial-gradient(#e6e1d6 1px,transparent 1px);background-size:18px 18px;position:sticky;top:86px}
@@ -279,20 +270,7 @@ footer a{color:var(--soft)}
 </section>
 
 <section id="work">
-  <div class="sec-head"><h2>Selected work</h2><p>Four systems: the problem, what I decided, and what changed.</p></div>
-  <nav class="cindex" aria-label="Case studies">
-    <a href="#purchasing"><span class="t">Purchasing platform</span></a>
-    <a href="#catalog"><span class="t">Master product catalog</span></a>
-    <a href="#crawler"><span class="t">Nightly market crawl</span></a>
-    <a href="#research"><span class="t">Bug-inducing commit research</span></a>
-  </nav>
-  <div class="outcomes wide" aria-label="2026 in numbers">
-    <div><strong>426</strong>tickets shipped and closed in 2026</div>
-    <div><strong>34</strong>production Airflow pipelines I authored</div>
-    <div><strong>On schedule</strong>the move of every warehouse pipeline to Airflow, done in March</div>
-    <div><strong>38 pages</strong>of system handbook I wrote for the team</div>
-  </div>
-
+  <div class="sec-head"><h2>Selected work</h2></div>
   <!-- 01 purchasing -->
   <article class="case" id="purchasing">
     <div>
@@ -307,7 +285,7 @@ footer a{color:var(--soft)}
         <li><b>Close the loop.</b> Transfers are followed for four weeks after landing, and store requests learn which asks are worth repeating.</li>
       </ul>
       <div class="outcomes">
-        <div><strong>$50M</strong>in orders built on the platform so far</div>
+        <div><strong>$50.98M</strong>in approved orders, March 13 to December 16, 2026</div>
         <div><strong>4 provinces</strong>live within the first year</div>
         <div><strong>$3.9M</strong>of stock moved between stores instead of bought new</div>
         <div><strong>1,370+</strong>automated tests behind the backend</div>
@@ -439,7 +417,12 @@ footer a{color:var(--soft)}
         <li><b>Model transitions, not snapshots.</b> How the metrics change matters more than where they are.</li>
         <li><b>Built for real time.</b> It runs as code is committed, in line with shift-left practice.</li>
       </ul>
-      <div class="outcome"><strong>+12%</strong><span>accuracy over prior approaches (thesis results).</span></div>
+      <div class="outcomes">
+        <div><strong>86.1%</strong>of the ten riskiest commit paths found again on held-out data, over 100 random 80/20 splits</div>
+        <div><strong>1.6M+</strong>commits analysed across 17 open-source Apache projects</div>
+        <div><strong>30 → 4</strong>metrics narrowed to four low-correlation quality signals</div>
+        <div><strong>5 commits</strong>of history are enough to flag a risky path</div>
+      </div>
       <div class="links-row"><a href="https://ieeexplore.ieee.org/abstract/document/11126448">Read the paper ↗</a><a href="https://www.proquest.com/openview/2e60d73adb0208a0578061d95e9dbe23/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">Read the thesis ↗</a></div>
     </div>
     <figure class="panel">
@@ -490,7 +473,7 @@ footer a{color:var(--soft)}
       <div class="badge"><strong>IEEE</strong><span>COMPSAC 2025 paper from my thesis</span></div>
       <ul>
         <li>Thesis on <b>predicting bug-inducing commits</b> from quality metrics, supervised by Kostas Kontogiannis.</li>
-        <li><b>+12%</b> accuracy over prior approaches.</li>
+        <li><b>86.1%</b> of the ten riskiest commit paths found again on held-out data, across 17 open-source projects.</li>
         <li><b>Teaching assistant</b> for computer science courses.</li>
         <li>In parallel, ML work for a <b>Caltech</b> medical research project (89% anomaly-detection precision, co-authored paper).</li>
       </ul>
