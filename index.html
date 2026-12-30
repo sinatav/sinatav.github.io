@@ -119,6 +119,10 @@ section{padding:100px 0 0}
 .dec li b{color:var(--ink);font-weight:500}
 .outcome{margin-top:20px;display:flex;gap:14px;align-items:center;background:var(--orange-l);border-radius:12px;padding:14px 16px;font-size:15.5px}
 .outcome strong{font-family:var(--display);font-weight:750;font-size:26px;line-height:1;color:#9a4418;white-space:nowrap;letter-spacing:-.02em}
+.outcomes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#f0d9c8;border-radius:12px;overflow:hidden}
+.outcomes div{background:var(--orange-l);padding:13px 16px;font-size:14.5px;color:var(--soft);line-height:1.35}
+.outcomes strong{display:block;font-family:var(--display);font-weight:750;font-size:21px;line-height:1.15;color:#9a4418;letter-spacing:-.02em;margin-bottom:3px}
+@media(max-width:420px){.outcomes{grid-template-columns:1fr}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tags span{font-family:var(--mono);font-size:12px;color:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:2px 8px;background:var(--card)}
 .panel{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;background-image:radial-gradient(#e6e1d6 1px,transparent 1px);background-size:18px 18px;position:sticky;top:86px}
@@ -246,7 +250,7 @@ footer a{color:var(--soft)}
     </div>
     <div class="legend"><span><i style="background:var(--teal-l);border:1px solid var(--teal)"></i>Built or owned by me</span><span><i style="background:#f2efe8;border:1px solid #d8d3c8"></i>Outside systems</span></div>
     <div class="scroll">
-    <svg viewBox="0 0 1000 300" role="img" aria-label="Diagram: supplier feeds flow into a master catalog, competitor menus into a market crawler, both land in the warehouse, which feeds the purchasing platform that orders for stores; decisions flow back to the warehouse.">
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Diagram: supplier feeds flow into a master catalog, public market data into a market crawler, both land in the warehouse, which feeds the purchasing platform that orders for stores; decisions flow back to the warehouse.">
       <path class="flow" d="M220,46 L290,46"/>
       <path class="flow" d="M220,254 L290,254"/>
       <path class="flow gray" d="M220,150 L540,150"/>
@@ -259,7 +263,7 @@ footer a{color:var(--soft)}
 
       <g class="ext"><rect x="20" y="20" width="200" height="52" rx="10"/><text class="t" x="36" y="43">Supplier feeds</text><text class="s" x="36" y="61">distributors, vendors</text></g>
       <g class="ext"><rect x="20" y="124" width="200" height="52" rx="10"/><text class="t" x="36" y="147">Store systems</text><text class="s" x="36" y="165">sales, inventory</text></g>
-      <g class="ext"><rect x="20" y="228" width="200" height="52" rx="10"/><text class="t" x="36" y="251">Competitor menus</text><text class="s" x="36" y="269">public sites, APIs</text></g>
+      <g class="ext"><rect x="20" y="228" width="200" height="52" rx="10"/><text class="t" x="36" y="251">Market data</text><text class="s" x="36" y="269">public sources</text></g>
 
       <a href="#catalog" aria-label="Master catalog case study"><g class="own"><rect x="290" y="20" width="200" height="52" rx="10"/><text class="t" x="306" y="43">Master catalog ↓</text><text class="s" x="306" y="61">rules + LLM + review</text></g></a>
       <a href="#crawler" aria-label="Market crawler case study"><g class="own"><rect x="290" y="228" width="200" height="52" rx="10"/><text class="t" x="306" y="251">Market crawler ↓</text><text class="s" x="306" y="269">nightly, cost-aware</text></g></a>
@@ -375,23 +379,31 @@ footer a{color:var(--soft)}
       <div class="num">03 · Hifyre · 2026</div>
       <h3>A nightly market crawl that tells you when it's lying</h3>
       <p class="where">Scrapy · Playwright · S3 · Redshift</p>
-      <p>Every night the crawler collects prices and products from competitor sites. Sites change, add bot protection and go quiet. The real danger is <b>a crawl that "succeeds" with empty data</b>.</p>
+      <p>Every night the crawler refreshes public market data: products and prices across thousands of stores. Sources change format and go quiet without warning. The real danger is <b>a crawl that "succeeds" with empty data</b>.</p>
       <div class="dec-h">Key decisions</div>
       <ul class="dec">
-        <li><b>APIs over browsers.</b> When sites started blocking page rendering, I moved them to their own JSON endpoints. That's faster and cheaper, and it breaks less.</li>
-        <li><b>Every batch reports itself.</b> Each one emits structured events with proxy cost, null rates for key fields, and failures, so a silent drop shows up the next morning.</li>
+        <li><b>APIs over browsers.</b> Where a source has a structured feed, the crawler reads that instead of rendering pages in a browser. That's faster and cheaper, and it breaks less.</li>
+        <li><b>Every batch reports itself.</b> Each one emits structured events with transfer volume, null rates for key fields, and failures, so a silent drop shows up the next morning.</li>
         <li><b>Boring operations.</b> Job specs, one entry point, a run lock, golden-file tests, and an ops console that shows the whole run from top to bottom.</li>
       </ul>
+      <div class="outcomes">
+        <div><strong>1,100 → 2,000+</strong>stores covered every night</div>
+        <div><strong>24 h+ → &lt;2 h</strong>for the full nightly run</div>
+        <div><strong>−70%</strong>server CPU and memory after rightsizing</div>
+        <div><strong>$35k / year</strong>saved while coverage nearly doubled</div>
+        <div><strong>2,000 → 0.4 GB</strong>nightly data transfer on one source</div>
+        <div><strong>2,500+ next</strong>stores, with no added CPU or memory</div>
+      </div>
       <div class="tags"><span>web data</span><span>observability</span><span>cost control</span><span>golden tests</span></div>
     </div>
     <figure class="panel">
-      <svg viewBox="0 0 480 340" role="img" aria-label="Diagram: job specs start a locked run that fetches sites through JSON APIs where possible and a browser otherwise. Each batch emits events with cost, null rates and failures, which land in S3 and the warehouse and appear in an ops console.">
+      <svg viewBox="0 0 480 340" role="img" aria-label="Diagram: job specs start a locked run that reads sources through JSON APIs where possible and a browser otherwise. Each batch emits events with cost, null rates and failures, which land in S3 and the warehouse and appear in an ops console.">
         <g class="own"><rect x="150" y="16" width="180" height="40" rx="8"/><text class="t" x="166" y="41">Job specs + run lock</text></g>
         <path class="flow" d="M200,56 C200,76 120,76 120,96"/><path class="flow" d="M280,56 C280,76 360,76 360,96"/>
         <g class="own"><rect x="40" y="96" width="160" height="44" rx="8"/><text class="t" x="56" y="117">JSON APIs</text><text class="s" x="56" y="132">preferred</text></g>
         <g class="ext"><rect x="280" y="96" width="160" height="44" rx="8"/><text class="t" x="296" y="117">Browser</text><text class="s" x="296" y="132">when there's no API</text></g>
         <path class="flow" d="M120,140 C120,162 240,158 240,180"/><path class="flow" d="M360,140 C360,162 240,158 240,180"/>
-        <g><rect x="90" y="180" width="300" height="64" rx="9" fill="var(--orange-l)" stroke="var(--orange)"/><text class="t" x="106" y="204" style="fill:#9a4418">Batch events</text><text class="s" x="106" y="222">proxy MB · null rates · failures</text><text class="s" x="106" y="236">vs. 7-day average</text></g>
+        <g><rect x="90" y="180" width="300" height="64" rx="9" fill="var(--orange-l)" stroke="var(--orange)"/><text class="t" x="106" y="204" style="fill:#9a4418">Batch events</text><text class="s" x="106" y="222">transfer MB · null rates · failures</text><text class="s" x="106" y="236">vs. 7-day average</text></g>
         <path class="flow" d="M170,244 L170,276"/><path class="flow" d="M310,244 L310,276"/>
         <g class="own"><rect x="80" y="276" width="160" height="44" rx="8"/><text class="t" x="96" y="303">S3 → warehouse</text></g>
         <g class="own"><rect x="250" y="276" width="160" height="44" rx="8"/><text class="t" x="266" y="303">Ops console</text></g>
